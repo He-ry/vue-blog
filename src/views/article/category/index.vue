@@ -1,0 +1,94 @@
+<template>
+
+<div class="bg-grey pb-40 ">
+      <!--面包屑开始-->
+    <div class="archive-header pt-10 wow fadeInUp animated">
+      <div class="container">
+          <h2 class="font-weight-900">分类</h2>
+          <div class="breadcrumb">
+              <a href="index.html" rel="nofollow">文章</a>
+              <span rel="nofollow"></span> 分类
+          </div>
+          <div class="bt-1 border-color-1 mt-10 mb-20"></div>
+      </div>
+    </div>
+    <!--面包屑结束-->
+      <div class="container  wow fadeInUp animated ">
+    <el-card shadow="hover" class="hover-up transition-normal is-always-shadow">
+        <!-- echarts开始 -->
+        <div class="charts" ref="charts"  style="height: 550px"></div>
+        <!-- echarts结束 -->
+    
+    </el-card>
+  </div>
+</div>
+
+</template>
+
+<script>
+export default {
+  name: "category",
+  data() {
+    return {
+      myChart: null,
+    };
+  },
+  mounted() {
+    this.initCharts();
+    // 监听窗口大小变化事件
+    window.addEventListener("resize", () => {
+      // 重新设置图表大小
+      this.myChart.resize();
+    });
+  },
+  methods: {
+    initCharts() {
+      this.myChart = this.$echarts.init(this.$refs.charts);
+      this.myChart.setOption({
+        title: { text: "文章分类统计图🎉", left: "center" },
+        legend: {
+          top: "bottom",
+        },
+        toolbox: {
+          show: true,
+          feature: {
+            mark: { show: true },
+            dataView: { show: true, readOnly: false },
+            restore: { show: true },
+            saveAsImage: { show: true },
+          },
+        },
+        series: [
+          {
+            name: "文章分类数据统计",
+            type: "pie",
+            radius: [30, 130],
+            center: ["50%", "50%"],
+            roseType: "area",
+            itemStyle: {
+              borderRadius: 8,
+            },
+            data: [
+              { value: 25, name: "系列 1" },
+              { value: 50, name: "系列 2" },
+              { value: 25, name: "系列 3" },
+              // { value: 30, name: "rose 4" },
+              // { value: 28, name: "rose 5" },
+              // { value: 26, name: "rose 6" },
+              // { value: 22, name: "rose 7" },
+              // { value: 18, name: "rose 8" },
+            ],
+          },
+        ],
+      });
+    },
+  },
+};
+</script>
+
+<style>
+.charts {
+  width: 100%;
+  height: 100%;
+}
+</style>
