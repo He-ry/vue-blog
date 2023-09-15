@@ -114,5 +114,13 @@ export default [
     meta:{
       show:true
     }
+  },
+  {
+    name:'link',
+    path:'/link',
+    component:()=>import('@/views/link'),
+    meta:{
+      show:true
+    }
   }
 ]

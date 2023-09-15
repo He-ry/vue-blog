@@ -1,6 +1,6 @@
 <template>
   <div class="bg-grey pb-60">
-          <!--面包屑开始-->
+    <!--面包屑开始-->
     <div class="archive-header pt-20 wow fadeInUp animated">
       <div class="container">
           <h2 class="font-weight-900">關于</h2>

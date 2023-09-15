@@ -154,8 +154,8 @@
                   </ul>
                 </li>
                 <li class="current-item">
-                  <a href="category-list.html"
-                    ><i class="elegant-icon icon_link_alt mr-5"></i>友链</a
+                 <router-link to="/link"
+                    ><i class="elegant-icon icon_link_alt mr-5"></i>友链</router-link
                   >
                 </li>
                 <li>

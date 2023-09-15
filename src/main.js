@@ -25,7 +25,9 @@ import { Pagination,
   DropdownItem,
   Divider,
   Upload } from 'element-ui';
-
+//自定义组件（块）
+import CustomBlock from '@/components/CustomBlock'
+Vue.component('CustomBlock', CustomBlock);
 //全局组件轮播图
 import MyCarousel from '@/components/MyCarousel'
 import MySideBar from '@/components/MySideBar'
