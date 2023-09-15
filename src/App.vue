@@ -15,6 +15,8 @@ import {startSakura} from '@/utils/fullPageSakura'
 export default {
   name: 'App',
   mounted() {
+    //获取网站配置信息
+    this.getSiteConfig();
     //樱花特效
     startSakura();
   },
@@ -22,6 +24,18 @@ export default {
     Header,
     Footer,
   },
+  methods:{
+    async getSiteConfig(){
+      try {
+        await this.$store.dispatch('site/getSite');
+      } catch (error) {
+        this.$message({
+          type:'error',
+          message:'获取网站配置失败'
+        })
+      }
+    }
+  }
 }
 </script>
 

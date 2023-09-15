@@ -14,11 +14,10 @@
     </div>
     <!--面包屑结束-->
       <div class="container  wow fadeInUp animated ">
-    <el-card shadow="hover" class="hover-up transition-normal is-always-shadow">
+    <el-card shadow="hover"   class="hover-up transition-normal is-always-shadow">
         <!-- echarts开始 -->
-        <div class="charts" ref="charts"  style="height: 550px"></div>
+        <div class="charts" ref="charts" @click.prevent="triggerConfetti"  style="height: 550px"></div>
         <!-- echarts结束 -->
-    
     </el-card>
   </div>
 </div>
@@ -26,11 +25,13 @@
 </template>
 
 <script>
+import ConfettiGenerator from 'canvas-confetti';
 export default {
   name: "category",
   data() {
     return {
       myChart: null,
+      confetti:null
     };
   },
   mounted() {
@@ -40,8 +41,23 @@ export default {
       // 重新设置图表大小
       this.myChart.resize();
     });
+  
   },
   methods: {
+        //触发纸屑
+    triggerConfetti(evnet) {
+      const x = event.clientX / window.innerWidth;  // 获取鼠标点击位置的水平坐标
+      const y = event.clientY / window.innerHeight; // 获取鼠标点击位置的垂直坐标
+      ConfettiGenerator({
+      particleCount: 10, // 纸屑数量
+      spread: 50,         // 纸屑扩散范围
+      colors: ['#FF5733', '#33FF57', '#5733FF'], // 纸屑颜色
+      origin: {
+          x, // 使用鼠标点击位置的水平坐标
+          y, // 使用鼠标点击位置的垂直坐标
+        },
+      })
+  },
     initCharts() {
       this.myChart = this.$echarts.init(this.$refs.charts);
       this.myChart.setOption({
@@ -82,6 +98,7 @@ export default {
         ],
       });
     },
+
   },
 };
 </script>

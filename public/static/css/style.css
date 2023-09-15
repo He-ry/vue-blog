@@ -216,7 +216,7 @@ h1.logo{font-weight:700;font-size:30px;line-height:1;margin:0;}
 .line-dots::after{content:'';height:1px;width:100%;border-bottom:dotted 1px #222;position:absolute;top:2px;left:0;}
 button.search-icon{border:none;background:none;padding:0;font-weight:500;line-height:1;}
 .header-social-network{line-height:1}
-.header-social-network .list-inline-item a{background:var(--color-primary);width:24px;display:block;height:24px;border-radius:30px;line-height:24px;text-align:center;font-size:11px;color:#fff!important;}
+.header-social-network .list-inline-item a{background:#fff;width:24px;display:block;height:24px;border-radius:30px;line-height:24px;text-align:center;font-size:11px;color:#fff!important;}
 .header-social-network .list-inline-item:not(:last-child){margin-right:7px}
 
 /*Offcanvas Sidebar*/
@@ -228,8 +228,8 @@ button.search-icon{border:none;background:none;padding:0;font-weight:500;line-he
 #off-canvas-toggle span::before{top:-10px;width:20px;}
 #off-canvas-toggle span::after{top:-5px;width:20px;}
 #off-canvas-toggle p{display:inline;font-size:12px;margin:0 0 0 5px;}
-.off-canvas-close{background:none;border:0;width:30px;height:30px;position:absolute;right:10px;top:10px;}
-.off-canvas-close i{font-size:24px;}
+.off-canvas-close{background:none;border:0;width:30px;height:30px;position:absolute;right:25px;top:10px;}
+.off-canvas-close i{font-size:24px;margin-right: 25px;}
 .off-canvas-toggle-cover{text-align:right;}
 #sidebar-wrapper{background:#fff;height:100%;right:0;overflow-y:auto;overflow-x:hidden;position:fixed;width:0;z-index:1009;-webkit-transition:all 0.2s ease;-moz-transition:all 0.2s ease;-o-transition:all 0.2s ease;transition:all 0.2s ease;top:0;box-shadow:0 0px 15px rgba(0,0,0,0.15);}
 #sidebar-wrapper.position-right{right:0;left:unset;}

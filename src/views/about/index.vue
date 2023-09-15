@@ -17,7 +17,7 @@
     <div class="col-md-12 wow fadeInUp animated text-center">
       <el-card class="hover-up transition-normal" style="height: 200px">
         <div class="block pt-30">
-          <el-avatar :size="100" :src="circleUrl"></el-avatar>
+          <el-avatar :size="100" :src="authorAvatar"></el-avatar>
         </div>
       </el-card>
     </div>
@@ -33,6 +33,11 @@ export default {
   data() {
     return {
       circleUrl: 'http://s05u67537.hn-bkt.clouddn.com/vue-blog/08/30/_20230830223649.jpg',
+    }
+  },
+  computed: {
+    authorAvatar() {
+      return this.$store.state.site.site.authorAvatar;
     }
   },
 };

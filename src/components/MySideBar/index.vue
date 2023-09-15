@@ -3,7 +3,9 @@
     <!--侧边栏组件开始-->
     <aside id="sidebar-wrapper" class="custom-scrollbar offcanvas-sidebar">
       <button class="off-canvas-close" @click="closeSideBar">
-        <i class="elegant-icon icon_close"></i>
+        <div class="">
+        <i class="elegant-icon icon_close pr-10px"></i>
+        </div>
       </button>
       <div class="sidebar-inner">
         <!--个人信息开始-->
@@ -20,7 +22,7 @@
               <ul>
                 <li class="cat-item cat-item-2">
                   <a class="float-left">用户名:</a>
-                  <span class="float-right">{{ userInfo.username }}</span>
+                  <span class="float-right">{{ userInfo.nickname }}</span>
                 </li>
                 <li class="cat-item cat-item-3">
                   <a class="float-left">邮箱：</a>
@@ -152,18 +154,21 @@
            -->
             <!-- 上传图片不能使用v-model因为不是表单元素 
            action：设置图片上传的地址
-                 action="/dev-api/admin/product/fileUpload"
+                 
             :show-file-list="false"
            
             :before-upload="beforeAvatarUpload"
            -->
             <el-upload  
+              action="/api/user/updateAvatar"
              :on-success="handleAvatarSuccess"
              :before-upload="beforeAvatarUpload"
+             :headers="headers"
+             ref="upload"
              class="avatar-uploader">
               <img
-                v-if="userInfo.avatar"
-                :src="userInfo.avatar"
+                v-if="user.avatar"
+                :src="user.avatar"
                 class="avatar"
                 style="width: 100px"
               />
@@ -212,6 +217,7 @@
 
 <script>
 import { mapState } from "vuex";
+import { getToken } from "@/utils/token";
 export default {
   name: "MySideBar",
   data() {
@@ -284,17 +290,21 @@ export default {
     //校验密码
     passwordMatch() {
     return this.passwordForm.password === this.passwordForm.repassword;
-  }
+    },
+    //上传头像请求需要携带token
+    headers(){
+      const token = getToken()
+      return {token}
+    }
   },
   created(){
     this.passwordForm.username=this.userInfo.username;
   },
   mounted() {
-    window.onresize = () => {
-      return (() => {
-        this.setDialogWidth();
-      })();
-    };
+   this.setDialogWidth();
+  },
+  watch:{
+
   },
   methods: {
     // 开启侧边栏
@@ -316,6 +326,7 @@ export default {
       this.user.avatar = this.userInfo.avatar;
       this.dialogVisible = true;
     },
+
     //对话框大小
     setDialogWidth() {
       console.log(document.body.clientWidth);
@@ -323,8 +334,10 @@ export default {
       const def = 800; // 默认宽度
       if (val < def) {
         this.dialogWidth = "100%";
+        console.log('100%')
       } else {
-        this.dialogWidth = def + "px";
+        this.dialogWidth = "50%";
+        console.log('50%')
       }
     },
     //修改信息
@@ -340,8 +353,14 @@ export default {
             //重新获取用户信息
             this.$store.dispatch("user/getUserInfo");
             this.user = { username: "", webSite: "",intro: "",nickname: "",avatar: "",}
+            this.dialogVisible = false;
           } else {
-            this.$message.error(res.message);
+            this.$message(
+              {
+                message: res.msg,
+                type: "error",
+              },
+            )
           }
         } else {
           return false;
@@ -349,8 +368,14 @@ export default {
       });
     },
     //头像上传成功的回调
-    handleAvatarSuccess(){
-
+    handleAvatarSuccess(response, file){
+        this.$refs.upload.clearFiles();
+        this.$message({
+          message: "上传成功",
+          type: "success",
+        });
+        console.log(response)
+        this.user.avatar = response.data
     },
     //头像之前的回调
     beforeAvatarUpload(){
