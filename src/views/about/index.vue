@@ -32,7 +32,7 @@
 export default {
   data() {
     return {
-      circleUrl: 'http://s05u67537.hn-bkt.clouddn.com/vue-blog/08/30/_20230830223649.jpg',
+      circleUrl: '',
     }
   },
   computed: {

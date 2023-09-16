@@ -1,4 +1,6 @@
 import { site  } from '@/api/site'
+// 引入vuex持久化方法createPersistedState
+
 
 const state = {
   site: {},

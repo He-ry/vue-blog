@@ -3,24 +3,48 @@
   <div class="container pt-30 wow fadeInUp animated">
     <div class="featured-slider-3 position-relative">
       <div class="slider-3-arrow-cover"></div>
-      <el-carousel :interval="interval" @change="change" arrow='never' class="featured-slider-3-items hover-up transition-normal">
-        <el-carousel-item v-for="(item, index) in imgList" :key="item.id" class="slider-single overflow-hidden border-radius-10">
+      <el-carousel
+        :interval="interval"
+        @change="change"
+        arrow="never"
+        class="featured-slider-3-items hover-up transition-normal"
+      >
+        <el-carousel-item
+          v-for="(item, index) in imgList"
+          :key="item.id"
+          class="slider-single overflow-hidden border-radius-10"
+        >
           <div class="post-thumb position-relative">
-            <div class="thumb-overlay position-relative" :style="`background-image: url(${item.url})`">
+            <div
+              class="thumb-overlay position-relative"
+              :style="`background-image: url(${item.url})`"
+            >
               <div class="post-content-overlay">
                 <div class="container">
                   <div class="entry-meta meta-0 font-small mb-20">
-                    <a href="category.html" tabindex="0"><span class="post-cat text-info text-uppercase">生活方式</span></a>
-                    <a href="category.html" tabindex="0"><span class="post-cat text-warning text-uppercase">目的地</span></a>
+                    <a href="category.html" tabindex="0"
+                      ><span class="post-cat text-info text-uppercase"
+                        >生活方式</span
+                      ></a
+                    >
+                    <a href="category.html" tabindex="0"
+                      ><span class="post-cat text-warning text-uppercase"
+                        >目的地</span
+                      ></a
+                    >
                   </div>
                   <h1 class="post-title mb-20 font-weight-900">
                     <!-- 添加用于打字效果的span -->
                     <a class="text-white" href="single.html" tabindex="0">
-                      <span class="typing-text text-white">{{ item.typingTitle }}</span>
+                      <span class="typing-text text-white">{{
+                        item.typingTitle
+                      }}</span>
                       <span class="typing-cursor">|</span>
                     </a>
                   </h1>
-                  <div class="entry-meta meta-1 font-small text-white mt-10 pr-5 pl-5">
+                  <div
+                    class="entry-meta meta-1 font-small text-white mt-10 pr-5 pl-5"
+                  >
                     <span class="post-on">2020年9月15日</span>
                     <span class="hit-count has-dot">23k 浏览量</span>
                   </div>
@@ -42,28 +66,7 @@ export default {
     return {
       interval: 7000, // 轮播间隔时间，单位毫秒
       imgList: [
-         {
-          id: 1,
-          url: "http://s05u67537.hn-bkt.clouddn.com/vue-blog/08/30/_20230830002942.png",
-          title: "心栖梦归处，不负韶华年。",
-          typingTitle: "", // 用于打字效果的标题文本，初始化为空字符串
-          titleJson: '["心栖梦归处，不负韶华年。"]',
-        },
-        {
-          id: 2,
-          url: "http://s05u67537.hn-bkt.clouddn.com/vue-blog/08/30/_20230830003047.png",
-          title: "每一个人都必定出发于他的少年时。",
-          typingTitle: "", // 用于打字效果的标题文本，初始化为空字符串
-          titleJson: '["每一个人都必定出发于他的少年时。"]',
-        },
-        {
-          id: 3,
-          url: "http://s05u67537.hn-bkt.clouddn.com/vue-blog/08/30/1693327032742.jpg",
-          title: "再见少年拉满弓，不惧岁月不惧风。",
-          typingTitle: "", // 用于打字效果的标题文本，初始化为空字符串
-          titleJson: '["再见少年拉满弓，不惧岁月不惧风。"]',
-        },
-   
+
       ],
       typingInterval: null, // 用于跟踪打字效果的定时器
       cursorInterval: null, // 用于光标闪烁的定时器
@@ -103,34 +106,60 @@ export default {
         // 添加定时器，用于控制光标的闪烁
         this.cursorInterval = setInterval(() => {
           this.$nextTick(() => {
-            const cursorElement = document.querySelectorAll(".typing-cursor")[index];
+            const cursorElement =
+              document.querySelectorAll(".typing-cursor")[index];
             if (cursorElement) {
-              cursorElement.style.opacity = cursorElement.style.opacity === "0" ? "1" : "0";
+              cursorElement.style.opacity =
+                cursorElement.style.opacity === "0" ? "1" : "0";
             }
           });
         }, 600); // 调整光标闪烁速度，单位是毫秒
       }, 2000); // 延迟等待时间
     },
+    getCarouselList() {
+      const siteConfig = sessionStorage.getItem("siteConfigKey");
+      if (siteConfig) {
+        // 如果有数据，则解析JSON数据并赋值给carouselList
+        const carouselList = JSON.parse(siteConfig).site.site.carouselList
+        if(carouselList)
+        {
+        this.imgList = carouselList.map(item => ({
+        id: item.id,
+        url: item.photoUrl,
+        title: item.photoDesc || "",
+        typingTitle: "",
+        titleJson: JSON.stringify([item.photoDesc]),
+        }));
+        }
+      }else{
+        this.$message({
+          type:'error',
+          message:'获取网站轮播图失败'
+        }
+        )
+      }
+    },
   },
-  mounted() {
+   mounted() {
+    this.getCarouselList();
     // 当组件加载时为第一项启动打字效果和光标闪烁
     this.startTypingEffect(0);
     this.cursorInterval = setInterval(() => {
       this.$nextTick(() => {
         const cursorElement = document.querySelectorAll(".typing-cursor")[0];
         if (cursorElement) {
-          cursorElement.style.opacity = cursorElement.style.opacity === "0" ? "1" : "0";
+          cursorElement.style.opacity =
+            cursorElement.style.opacity === "0" ? "1" : "0";
         }
       });
     }, 600); // 调整光标闪烁速度，单位是毫秒
   },
   //销毁定时器
   beforeDestroy() {
-  // 清除定时器，以确保在组件销毁时释放资源
-  clearInterval(this.typingInterval);
-  clearInterval(this.cursorInterval);
-},
-
+    // 清除定时器，以确保在组件销毁时释放资源
+    clearInterval(this.typingInterval);
+    clearInterval(this.cursorInterval);
+  },
 };
 </script>
 

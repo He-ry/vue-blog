@@ -46,6 +46,20 @@ let router = new VueRouter({
 
 // //全局守卫（前置守卫）在路由跳转之前判断是否可以进行跳转
 router.beforeEach(async (to, from, next) => {
+  //获取网站配置信息：
+  const siteConfigKey = sessionStorage.getItem('siteConfigKey');
+  if(!siteConfigKey)
+  {
+    try {
+      //获取网站配置信息，
+      await  store.dispatch('site/getSite');
+    } catch (error) {
+      Vue.prototype.$message({
+        type:'error',
+        message:'获取网站配置信息失败请刷新页面！'
+      })
+    }
+  } 
   //to:跳转到路由的信息
   //from:可以获取到你从哪个路由而来的信息
   //next() 放行 next(path)放行到指定路由 next(false)

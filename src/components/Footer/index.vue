@@ -32,12 +32,7 @@
                             <h5 class="mt-5 mb-30">快链</h5>
                         </div>
                         <ul class="font-small">
-                            <li class="cat-item cat-item-2"><a href="#">Github</a></li>
-                            <li class="cat-item cat-item-4"><a href="#">Gitee</a></li>
-                            <li class="cat-item cat-item-5"><a href="#">CSDN</a></li>
-                            <li class="cat-item cat-item-6"><a href="#">Element-ui</a></li>
-                            <li class="cat-item cat-item-7"><a href="#">ChatGPT</a></li>
-                            <li class="cat-item cat-item-7"><a href="#">阿里云</a></li>
+                            <li class="cat-item cat-item-2" v-for="(item,index) in quickLinkList" :key="item.id"><a :href="item.url">{{item.name}}</a></li>
                         </ul>
                     </div>
                 </div>
@@ -47,13 +42,7 @@
                             <h5 class="mt-5 mb-30">技术栈</h5>
                         </div>
                         <div class="tagcloud mt-50">
-                            <a class="tag-cloud-link" href="category.html">Springboot</a>
-                            <a class="tag-cloud-link" href="category.html">Vue</a>
-                            <a class="tag-cloud-link" href="category.html">MySql</a>
-                            <a class="tag-cloud-link" href="category.html">Echarts</a>
-                            <a class="tag-cloud-link" href="category.html">Redis</a>
-                            <a class="tag-cloud-link" href="category.html">elasticsearch</a>
-                            <a class="tag-cloud-link" href="category.html">Docker</a>
+                            <a class="tag-cloud-link" v-for="(item,index) in techniqueLinkList" :key="item.id" :href="item.url">{{item.name}}</a>
                         </div>
                     </div>
                 </div>
@@ -109,27 +98,28 @@ export default {
     return {
         centerDialogVisible:false,
         dialogWidth:'30%',
-        codePicture:''
+        codePicture:'',
+        quickLinkList:[],//快链
+        techniqueLinkList:[],//技术栈
     };
   },
   methods: {
-    // dingyue(){
-    //   this.$message({
-    //     message: '订阅成功！',
-    //     type: 'warning'
-    //   });
-    // },
   },
   mounted(){
+    this.setList();
     this.setDialogWidth();
   },
   //计算属性
   computed:{
     ...mapState({
         "site":state => state.site.site
-    })
+    }),
   },
   methods:{
+    setList(){
+        this.quickLinkList = this.site.quickLinkList;
+        this.techniqueLinkList = this.site.techniqueLinkList;
+    },
     weixinCode(){
         this.codePicture = this.site.weiXinCode;
         this.centerDialogVisible = true;

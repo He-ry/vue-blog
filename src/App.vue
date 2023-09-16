@@ -16,7 +16,7 @@ export default {
   name: 'App',
   mounted() {
     //获取网站配置信息
-    this.getSiteConfig();
+    // this.getSiteConfig();
     //樱花特效
     startSakura();
   },
@@ -27,11 +27,15 @@ export default {
   methods:{
     async getSiteConfig(){
       try {
+        //获取网站配置信息，
         await this.$store.dispatch('site/getSite');
+        const configString = JSON.stringify(this.$store.state.site.site.carouselList);
+        // 将 JSON 字符串存储在 sessionStorage 中
+        sessionStorage.setItem('carouselList', configString);
       } catch (error) {
         this.$message({
           type:'error',
-          message:'获取网站配置失败'
+          message:'获取网站配置信息失败'
         })
       }
     }

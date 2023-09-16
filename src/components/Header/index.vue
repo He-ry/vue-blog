@@ -283,7 +283,7 @@ export default {
       else{
         this.$message({
           type:'warning',
-          message:'请先登录！'
+          message:'请先登录'
         })
         this.$router.push('/login')
       }
