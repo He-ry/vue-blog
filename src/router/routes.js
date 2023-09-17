@@ -53,11 +53,13 @@ export default [
   },
   {
     name:'album',
-    path:'/album/:id?',
+    path:'/album/:albumId/:albumName',
     component:()=>import('@/views/album'),
     meta:{
       show:true
-    }
+    },
+    props: true,
+  
   },
   {
     name:'barrage',
@@ -67,14 +69,14 @@ export default [
       show:true
     }
   },
-  {
-    name:'landspace',
-    path:'/landspace',
-    component:()=>import('@/views/album/landspace'),
-    meta:{
-      show:true
-    }
-  },
+  // {
+  //   name:'landspace',
+  //   path:'/landspace',
+  //   component:()=>import('@/views/album/landspace'),
+  //   meta:{
+  //     show:true
+  //   }
+  // },
   {
     name:'categotry',
     path:'/category',

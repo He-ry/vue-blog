@@ -139,16 +139,10 @@
                     相册</router-link
                   >
                   <ul class="sub-menu text-muted font-small">
-                    <li>
-                      <router-link to="/album"
+                    <li v-for="(item,index) in albumList" :key="item.id" >
+                      <router-link :to="'/album/' + item.id + '/' + item.albumName"
                         ><i class="elegant-icon icon_image mr-5"></i>
-                        壁纸</router-link
-                      >
-                    </li>
-                    <li>
-                      <router-link to="/landspace">
-                        <i class="elegant-icon icon_cloud mr-5"></i>
-                        风景</router-link
+                        {{item.albumName}}</router-link
                       >
                     </li>
                   </ul>
@@ -258,11 +252,12 @@ export default {
     return {
       bilbili:"",
       github:"",
-      gitee:""
+      gitee:"",
+      albumList:[]
     };
   },
   mounted() {
-    // this.bilbili = this.$store.site.site.bilibili;
+    this.setAlbumList();
     //默认关闭侧边栏
     this.closeSideBar();
   },
@@ -302,6 +297,9 @@ export default {
     login() {
       this.$router.push("/login");
     },
+    setAlbumList(){
+      this.albumList = this.site.albumVOList
+    }
 
   },
   computed: {
