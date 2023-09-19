@@ -1,5 +1,7 @@
 const { defineConfig } = require('@vue/cli-service')
 module.exports = defineConfig({
+  /////////////////////////////打包配置//////////////////////////////////////
+  // publicPath:"./",
   transpileDependencies: true,
   //关闭生产环境的sourcemap
   productionSourceMap:false,

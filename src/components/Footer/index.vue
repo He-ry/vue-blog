@@ -112,7 +112,7 @@ export default {
   //计算属性
   computed:{
     ...mapState({
-        "site":state => state.site.site
+          "site":state => state.site.site.siteConfig
     }),
   },
   methods:{

@@ -2,9 +2,15 @@
 import * as user from './user'
 import * as site from './site'
 import * as photo from './photo'
+import * as article from './article'
+import * as category from './category'
+import * as tag from './tag'
 //对外暴露
 export default {
   user,
   site,
-  photo
+  photo,
+  article,
+  category,
+  tag,
 }

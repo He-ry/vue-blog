@@ -31,11 +31,13 @@ export default {
   data() {
     return {
       myChart: null,
-      confetti:null
+      confetti:null,
+      archives:[],
     };
   },
   mounted() {
-    this.initCharts();
+    this.myChart = this.$echarts.init(this.$refs.charts);
+    this.getCategorys();
     // 监听窗口大小变化事件
     window.addEventListener("resize", () => {
       // 重新设置图表大小
@@ -49,7 +51,7 @@ export default {
       const x = event.clientX / window.innerWidth;  // 获取鼠标点击位置的水平坐标
       const y = event.clientY / window.innerHeight; // 获取鼠标点击位置的垂直坐标
       ConfettiGenerator({
-      particleCount: 10, // 纸屑数量
+      particleCount: 100, // 纸屑数量
       spread: 50,         // 纸屑扩散范围
       colors: ['#FF5733', '#33FF57', '#5733FF'], // 纸屑颜色
       origin: {
@@ -59,7 +61,6 @@ export default {
       })
   },
     initCharts() {
-      this.myChart = this.$echarts.init(this.$refs.charts);
       this.myChart.setOption({
         title: { text: "文章分类统计图🎉", left: "center" },
         legend: {
@@ -84,20 +85,41 @@ export default {
             itemStyle: {
               borderRadius: 8,
             },
-            data: [
-              { value: 25, name: "系列 1" },
-              { value: 50, name: "系列 2" },
-              { value: 25, name: "系列 3" },
-              // { value: 30, name: "rose 4" },
-              // { value: 28, name: "rose 5" },
-              // { value: 26, name: "rose 6" },
-              // { value: 22, name: "rose 7" },
-              // { value: 18, name: "rose 8" },
-            ],
+            data:this.archives,
+            // [
+            //   { value: 3, name: "系列 1" },
+            //   { value: 0, name: "系列 2" },
+            //   { value: 0, name: "系列 3" },
+            //   { value: 30, name: "rose 4" },
+            //   { value: 28, name: "rose 5" },
+            //   { value: 26, name: "rose 6" },
+            //   { value: 22, name: "rose 7" },
+            //   { value: 18, name: "rose 8" },
+            // ],
           },
         ],
       });
     },
+    async getCategorys(){
+      const res = await this.$API.category.getCategoryList();
+      if(res.code == 200)
+      {
+      const transformedData = res.data
+      .filter(item => item.articleCount !== 0)
+      .map(item => ({
+        value: item.articleCount,
+        name: `${item.categoryName} ${item.articleCount}篇`
+      }));
+      this.archives = transformedData;
+       // 初始化图表放在这里
+      this.initCharts();
+      }else{
+        this.$message({
+          type:'error',
+          message:'获取分类列表失败！'
+        })
+      }
+    }
 
   },
 };

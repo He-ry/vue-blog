@@ -17,34 +17,15 @@
         <el-card class="col-md-12 hover-up transition-normal">
           <div class="text-center mb-20" ><h5 class="font-weight-bold">分类标签🎖️</h5></div>
           <div class="row justify-content-center"  >
-            <div class="col-md-2">  
+            <div class="col-md-2" v-for="(item,index) in tags" :key="item.id">  
               <el-card
               class="hover-up transition-normal d-flex align-items-center justify-content-center mt-10 mb-10"
             >
-              <el-tag class="text-center" type="success">Springboot</el-tag>
+            <el-badge :value="item.articleCount" class="item">
+               <el-tag class="text-center" type="success">{{item.tagName}}</el-tag>
+            </el-badge>
             </el-card>
-            </div>
-              <div class="col-md-2 ">  
-              <el-card
-              class="hover-up transition-normal d-flex align-items-center justify-content-center mt-10 mb-10"
-            >
-              <el-tag class="text-center" >redis</el-tag>
-            </el-card>
-            </div>
-              <div class="col-md-2">  
-              <el-card
-              class="hover-up transition-normal d-flex align-items-center justify-content-center mt-10 mb-10"
-            >
-              <el-tag class="text-center" type="warning">vue</el-tag>
-            </el-card>
-            </div>   <div class="col-md-2">  
-              <el-card
-              class="hover-up transition-normal d-flex align-items-center justify-content-center mt-10 mb-10"
-            >
-              <el-tag class="text-center"  type="danger">Mysql</el-tag>
-            </el-card>
-            </div>
-          
+            </div>        
           </div>
         </el-card>
       </div>
@@ -54,7 +35,32 @@
 </template>
 
 <script>
-export default {};
+export default {
+  name:'tag',
+  data() {
+    return {
+      tags:[],
+    }
+  },
+  mounted(){
+    this.getArticleTags();
+  },
+  methods:{
+    async getArticleTags(){
+      const res = await this.$API.tag.getTagList();
+      if(res.code == 200){
+        this.tags = res.data;
+      }
+      else
+      {
+        this.$message({
+          type:'error',
+          message:'获取标签列表失败！'
+        })
+      }
+    }
+  }
+};
 </script>
 
 <style>

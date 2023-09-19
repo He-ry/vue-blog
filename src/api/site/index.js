@@ -4,7 +4,7 @@ import request from '@/utils/request'
 //网站配置 url：/admin/site method：get
 export function site(){
   return request({
-    url:'/admin/site',
+    url:'/',
     method:'get',
   })
 }

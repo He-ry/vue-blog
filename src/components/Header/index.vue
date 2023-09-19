@@ -305,7 +305,7 @@ export default {
   computed: {
     ...mapState({
       "userInfo":state => state.user.userInfo,
-      "site":state => state.site.site
+      "site":state => state.site.site.siteConfig
     }),
   },
 };

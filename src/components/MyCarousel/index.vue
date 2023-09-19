@@ -120,7 +120,7 @@ export default {
       const siteConfig = sessionStorage.getItem("siteConfigKey");
       if (siteConfig) {
         // 如果有数据，则解析JSON数据并赋值给carouselList
-        const carouselList = JSON.parse(siteConfig).site.site.carouselList
+        const carouselList = JSON.parse(siteConfig).site.site.siteConfig.carouselList
         if(carouselList)
         {
         this.imgList = carouselList.map(item => ({

@@ -24,6 +24,7 @@ import { Pagination,
   Dropdown,
   DropdownItem,
   Divider,
+  Badge,
   Upload } from 'element-ui';
 //自定义组件（块）
 import CustomBlock from '@/components/CustomBlock'
@@ -51,6 +52,7 @@ Vue.component(Dialog.name,Dialog)
 Vue.component(Form.name,Form)
 Vue.component(FormItem.name,FormItem)
 Vue.component(Upload.name,Upload)
+Vue.component(Badge.name,Badge)
 //方式二：挂在vue原型上，需要提前引入
 Vue.prototype.$msgbox = MessageBox;
 Vue.prototype.$alert = MessageBox.alert;

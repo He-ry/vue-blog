@@ -41,7 +41,9 @@ let router = new VueRouter({
   scrollBehavior(to, from, savedPosition) {
     //返回的y代表的是滚动条在最上方
     return { y: 0 }
-  }
+  },
+  //
+  // base:'test'
 })
 
 // //全局守卫（前置守卫）在路由跳转之前判断是否可以进行跳转

@@ -2,7 +2,7 @@
 
 /*Widget header*/
 .widget-header-1 h5,
-.widget-header-2 h5{font-size:12px;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid var(--mutted-border-color);padding-bottom:10px;position:relative;}
+.widget-header-2 h5{font-size:15px;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid var(--mutted-border-color);padding-bottom:10px;position:relative;}
 .widget-header-2 h5::after{content:"";background:var(--color-dark);height:3px;width:50px;position:absolute;bottom:0;left:0;}
 .widget-header-3 h5{text-transform:uppercase;font-size:14px;}
 
