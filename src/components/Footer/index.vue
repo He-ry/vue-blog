@@ -55,7 +55,7 @@
                             <p class="font-medium">订阅我们的时事通讯，并在收件箱中获取我们的最新更新.</p>
                             <form class="input-group form-subcriber mt-30 d-flex">
                                 <input type="email" class="form-control bg-white font-small" placeholder="Enter your email">
-                                <el-button class="btn bg-primary text-white"    disabled>Subscribe1</el-button>
+                                <el-button class="btn bg-primary text-white"    disabled>订阅</el-button>
                                 <!-- <el-button class="btn bg-primary text-white" type="submit">Subscribe</button> -->
                                 <!-- <label class="mt-20"> <input class="mr-5" name="name" type="checkbox" value="1" required=""> I agree to the <a href="#" target="_blank">terms &amp; conditions</a> </label> -->
                             </form>

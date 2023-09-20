@@ -107,7 +107,15 @@ export default [
     component:()=>import('@/views/article/tag'),
     meta:{
       show:true
-    }
+    },
+  },
+  {
+    name:'tagDetails',
+    path:'/tag/:tagId/:tagName?',
+    component:()=>import('@/views/article/tag/tagDetails'),
+    meta:{
+      show:true
+    },
   },
   {
     name:'password',
