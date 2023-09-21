@@ -18,6 +18,9 @@
         <!-- echarts开始 -->
         <div class="charts" ref="charts" @click.prevent="triggerConfetti"  style="height: 550px"></div>
         <!-- echarts结束 -->
+        <div class="d-flex justify-content-center align-items-center">
+        <router-link class="pl-10 pr-10 d-inline-block tags" :to="{ name: 'categoryDetails', params: { categoryId: category.id,categoryName: category.categoryName} }" v-for="(category,index) in categorys" :key="category.id"><li class="list-inline-item" v-if="category.articleCount!=0">#{{category.categoryName}}</li></router-link>
+        </div>
     </el-card>
   </div>
 </div>
@@ -32,6 +35,7 @@ export default {
     return {
       myChart: null,
       confetti:null,
+      categorys:[],
       archives:[],
     };
   },
@@ -104,6 +108,7 @@ export default {
       const res = await this.$API.category.getCategoryList();
       if(res.code == 200)
       {
+      this.categorys = res.data;
       const transformedData = res.data
       .filter(item => item.articleCount !== 0)
       .map(item => ({

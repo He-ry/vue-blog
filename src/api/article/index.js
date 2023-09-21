@@ -12,3 +12,11 @@ export function getArchiveList(current, size){
     }
   })
 }
+
+//获取首页文章
+export function getHomeArticleList(){
+  return request({
+    url:'/article/list',
+    method:'get',
+  })
+}

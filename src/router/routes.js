@@ -86,6 +86,14 @@ export default [
     }
   },
   {
+    name:'categoryDetails',
+    path:'/category/:categoryId/:categoryName?',
+    component:()=>import('@/views/article/category/categoryDetails'),
+    meta:{
+      show:true
+    },
+  },
+  {
     name:'about',
     path:'/about',
     component:()=>import('@/views/about'),

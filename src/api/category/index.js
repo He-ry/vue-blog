@@ -8,3 +8,14 @@ export function getCategoryList(){
     method:'get',
   })
 }
+
+//获取分类下的文章列表
+export function getCategoryArticleList(categoryId){
+  return request({
+    url:'/category/article/list',
+    method:'get',
+    params: {
+      categoryId:categoryId,
+    }
+  })
+}
