@@ -20,3 +20,11 @@ export function getHomeArticleList(){
     method:'get',
   })
 }
+
+//获取热门文章列表
+export function getHotArticleList(){
+  return request({
+    url:'/article/hot',
+    method:'get'
+  })
+}

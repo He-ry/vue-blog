@@ -300,7 +300,6 @@ export default {
     setAlbumList(){
       this.albumList = this.site.albumVOList
     }
-
   },
   computed: {
     ...mapState({

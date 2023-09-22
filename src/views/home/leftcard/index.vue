@@ -22,7 +22,7 @@
                         </div> -->
                           <div class="entry-meta meta-1 font-small text-white mt-10 pr-5 pl-5">
                               <span class="post-on">{{topArticle.createTime}}</span>
-                              <span class="time-reading has-dot">{{topArticle.category.categoryName}}</span>
+                              <span class="time-reading has-dot">{{getCategoryName}}</span>
                               <span class="hit-count has-dot">{{topArticle.articleView}}次浏览量</span>
                           </div>
                       </div>
@@ -88,6 +88,11 @@ export default {
   },
   mounted() {
     this.getHomeArticleList();
+  },
+ computed: {
+    getCategoryName() {
+      return this.topArticle.category ? this.topArticle.category.categoryName : '';
+    }
   },
   methods: {
     async getHomeArticleList(){
