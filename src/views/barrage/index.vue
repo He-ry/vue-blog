@@ -13,11 +13,10 @@
                 ref="danmaku"
                 :right="right"
                 :top="top"
-                :debounce="100"
+                :debounce="300"
                 :speeds="150"
                 :isSuspend="isSuspend"
                 :randomChannel="true"
-                @add="addDanmu"
              class="pt-50"
         >
         <template v-slot:dm="{ index, danmu }">
@@ -30,7 +29,7 @@
          <div style="height:10%">
          <div class="danmaku-input mx-auto">
         <input type="text" class="danmaku-input-field" placeholder="请输入弹幕..." />
-        <button class="danmaku-input-button">发送</button>
+        <button class="danmaku-input-button" @click="addDanmu">发送</button>
         </div>
          </div>
  
@@ -40,6 +39,7 @@
 
 <script>
 import vueDanmaku from 'vue-danmaku'
+import { mapState } from 'vuex';
 export default {
   components: {
      vueDanmaku
@@ -107,7 +107,16 @@ export default {
       // Randomly select a color from the customColors array
       const randomIndex = Math.floor(Math.random() * this.customColors.length);
       return this.customColors[randomIndex];
-    }
+    },
+    addDanmu(){
+      console.log('danm')
+      this.$refs.danmaku.add()
+    },
+  },
+  computed:{
+    ...mapState({
+      
+    })
   }
 }
 </script>

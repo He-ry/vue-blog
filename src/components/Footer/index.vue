@@ -10,7 +10,7 @@
                             <h5 class="mt-5 mb-30">关于</h5>
                         </div>
                         <div class="textwidget">
-                            <p>
+                            <p v-if="site.aboutMe">
                                 {{site.aboutMe}}
                             </p>
                             <p><strong class="color-black">地址</strong>
@@ -32,7 +32,7 @@
                             <h5 class="mt-5 mb-30">快链</h5>
                         </div>
                         <ul class="font-small">
-                            <li class="cat-item cat-item-2" v-for="(item,index) in quickLinkList" :key="item.id"><a :href="item.url">{{item.name}}</a></li>
+                            <li class="cat-item cat-item-2" v-for="(item,index) in site.quickLinkList" :key="item.id"><a :href="item.url">{{item.name}}</a></li>
                         </ul>
                     </div>
                 </div>
@@ -42,7 +42,7 @@
                             <h5 class="mt-5 mb-30">技术栈</h5>
                         </div>
                         <div class="tagcloud mt-50">
-                            <a class="tag-cloud-link" v-for="(item,index) in techniqueLinkList" :key="item.id" :href="item.url">{{item.name}}</a>
+                            <a class="tag-cloud-link" v-for="(item,index) in site.techniqueLinkList" :key="item.id" :href="item.url">{{item.name}}</a>
                         </div>
                     </div>
                 </div>
@@ -99,27 +99,24 @@ export default {
         centerDialogVisible:false,
         dialogWidth:'30%',
         codePicture:'',
-        quickLinkList:[],//快链
-        techniqueLinkList:[],//技术栈
+        // site:{
+        //     aboutMe:'',
+        //     address:'',
+        //     quickLinkList:[],
+        //     techniqueLinkList:[],
+        // }
     };
   },
-  methods: {
-  },
   mounted(){
-    this.setList();
     this.setDialogWidth();
   },
   //计算属性
   computed:{
-    ...mapState({
-          "site":state => state.site.site.siteConfig
-    }),
+    site() {
+        return this.$store.state.site.site.siteConfig || {};
+    }
   },
   methods:{
-    setList(){
-        this.quickLinkList = this.site.quickLinkList;
-        this.techniqueLinkList = this.site.techniqueLinkList;
-    },
     weixinCode(){
         this.codePicture = this.site.weiXinCode;
         this.centerDialogVisible = true;

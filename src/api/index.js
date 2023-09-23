@@ -5,6 +5,7 @@ import * as photo from './photo'
 import * as article from './article'
 import * as category from './category'
 import * as tag from './tag'
+import * as message from './message'
 //对外暴露
 export default {
   user,
@@ -13,4 +14,5 @@ export default {
   article,
   category,
   tag,
+  message,
 }

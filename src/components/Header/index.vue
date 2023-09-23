@@ -257,7 +257,6 @@ export default {
     };
   },
   mounted() {
-    this.setAlbumList();
     //默认关闭侧边栏
     this.closeSideBar();
   },
@@ -297,15 +296,14 @@ export default {
     login() {
       this.$router.push("/login");
     },
-    setAlbumList(){
-      this.albumList = this.site.albumVOList
-    }
   },
   computed: {
     ...mapState({
       "userInfo":state => state.user.userInfo,
-      "site":state => state.site.site.siteConfig
     }),
+    site() {
+        return this.$store.state.site.site.siteConfig || {};
+    }
   },
 };
 </script>
