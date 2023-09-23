@@ -22,13 +22,13 @@
         <template v-slot:dm="{ index, danmu }">
           <div :style="`background-color: ${getRandomColor()};`" class="barrage-message">
                 <img :src="danmu.avatar" class="avatar" alt="头像" />
-                <span>{{ danmu.text }}</span>
+                <span>{{ danmu.messageContent }}</span>
               </div>
         </template>
         </vue-danmaku>
          <div style="height:10%">
          <div class="danmaku-input mx-auto">
-        <input type="text" class="danmaku-input-field" placeholder="请输入弹幕..." />
+        <input type="text" v-model="messageInput" class="danmaku-input-field" placeholder="请输入弹幕..." />
         <button class="danmaku-input-button" @click="addDanmu">发送</button>
         </div>
          </div>
@@ -53,36 +53,38 @@ export default {
       isSuspend:true, //是否暂停
       top:50, //垂直间距
       danmus: [
-        {avatar:'http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg',name:'dasda',text:'这是一个测试弹幕！！！！！！！'},
-        {avatar:'http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg',name:'dasda',text:'💕恭喜恭喜完成了🥳🥳🥳🥳'},
-        {avatar:'http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg',name:'dasda',text:'😈😈😈冲啊！！！！！！！'},
-        {avatar:'http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg',name:'dasda',text:'哈哈哈哈哈 可以啊！🤡🤡🤡'},
-        {avatar:'http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg',name:'dasda',text:'太牛啦，太牛啦！'},
-        {avatar:'http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg',name:'dasda',text:'可以┗|｀O′|┛ 嗷~~'},
-        {avatar:'http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg',name:'dasda',text:'6666666666'},
-        {avatar:'http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg',name:'dasda',text:'阿里云------------------------🚩'},
-        {avatar:'http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg',name:'dasda',text:'已三连，不错喔！'},
-        {avatar:'http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg',name:'dasda',text:'编程-------------🚨'},
-        {avatar:'http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg',name:'dasda',text:'技术博客🤪🤪🤪🤪'},
-        {avatar:'http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg',name:'dasda',text:'66666666666'},
-        {avatar:'http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg',name:'dasda',text:'Java------------------------🚩'},
-        {avatar:'http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg',name:'dasda',text:'Vue------------------------🚩'},
-        {avatar:'http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg',name:'dasda',text:'Springboot----------------------🚩'},
-        {avatar:'http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg',name:'dasda',text:'Mysql---------------🚩'},
-        {avatar:'http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg',name:'dasda',text:'太酷啦------------------------🚩'},
-        {avatar:'http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg',name:'dasda',text:'Echarts-------------------🚩'},
-        {avatar:'http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg',name:'dasda',text:'Mybatis Plus---------------🚩'},
-        {avatar:'http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg',name:'dasda',text:'RabbitMQ------🚩'},
-        {avatar:'http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg',name:'dasda',text:'太秀了！！！'},
-        {avatar:'http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg',name:'dasda',text:'太酷啦，太酷啦！！！！'},
-        {avatar:'http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg',name:'dasda',text:'如果你可以像我一样-----那么我觉得这件事情：太酷啦！'},
-        {avatar:'http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg',name:'dasda',text:'后端YYDS！！！！'},
-        {avatar:'http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg',name:'dasda',text:'🎉Elasticsearch-----------------------🎉'},
-        {avatar:'http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg',name:'dasda',text:'前端YYDS！！！！'},
-        {avatar:'http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg',name:'dasda',text:'WebSocket---------🚩'},
-        {avatar:'http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg',name:'dasda',text:'七牛云---------------------🚩'},
-        {avatar:'http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg',name:'dasda',text:'Linux---------🚩'},
+        // {avatar:'http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg',name:'dasda',text:'这是一个测试弹幕！！！！！！！'},
+        // {avatar:'http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg',name:'dasda',text:'💕恭喜恭喜完成了🥳🥳🥳🥳'},
+        // {avatar:'http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg',name:'dasda',text:'😈😈😈冲啊！！！！！！！'},
+        // {avatar:'http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg',name:'dasda',text:'哈哈哈哈哈 可以啊！🤡🤡🤡'},
+        // {avatar:'http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg',name:'dasda',text:'太牛啦，太牛啦！'},
+        // {avatar:'http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg',name:'dasda',text:'可以┗|｀O′|┛ 嗷~~'},
+        // {avatar:'http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg',name:'dasda',text:'6666666666'},
+        // {avatar:'http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg',name:'dasda',text:'阿里云------------------------🚩'},
+        // {avatar:'http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg',name:'dasda',text:'已三连，不错喔！'},
+        // {avatar:'http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg',name:'dasda',text:'编程-------------🚨'},
+        // {avatar:'http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg',name:'dasda',text:'技术博客🤪🤪🤪🤪'},
+        // {avatar:'http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg',name:'dasda',text:'66666666666'},
+        // {avatar:'http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg',name:'dasda',text:'Java------------------------🚩'},
+        // {avatar:'http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg',name:'dasda',text:'Vue------------------------🚩'},
+        // {avatar:'http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg',name:'dasda',text:'Springboot----------------------🚩'},
+        // {avatar:'http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg',name:'dasda',text:'Mysql---------------🚩'},
+        // {avatar:'http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg',name:'dasda',text:'太酷啦------------------------🚩'},
+        // {avatar:'http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg',name:'dasda',text:'Echarts-------------------🚩'},
+        // {avatar:'http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg',name:'dasda',text:'Mybatis Plus---------------🚩'},
+        // {avatar:'http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg',name:'dasda',text:'RabbitMQ------🚩'},
+        // {avatar:'http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg',name:'dasda',text:'太秀了！！！'},
+        // {avatar:'http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg',name:'dasda',text:'太酷啦，太酷啦！！！！'},
+        // {avatar:'http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg',name:'dasda',text:'如果你可以像我一样-----那么我觉得这件事情：太酷啦！'},
+        // {avatar:'http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg',name:'dasda',text:'后端YYDS！！！！'},
+        // {avatar:'http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg',name:'dasda',text:'🎉Elasticsearch-----------------------🎉'},
+        // {avatar:'http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg',name:'dasda',text:'前端YYDS！！！！'},
+        // {avatar:'http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg',name:'dasda',text:'WebSocket---------🚩'},
+        // {avatar:'http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg',name:'dasda',text:'七牛云---------------------🚩'},
+        // {avatar:'http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg',name:'dasda',text:'Linux---------🚩'},
       ],
+      messageList:[],
+      messageInput:"",
       backImgUrl:"http://s05u67537.hn-bkt.clouddn.com/vue-blog/08/30/1693327032742.jpg",
       // Define an array of custom colors
         customColors: [
@@ -97,6 +99,7 @@ export default {
     };
   },
   mounted(){
+    this.getMessageList();
     this.addToList();
   },
   methods:{
@@ -108,15 +111,71 @@ export default {
       const randomIndex = Math.floor(Math.random() * this.customColors.length);
       return this.customColors[randomIndex];
     },
-    addDanmu(){
-      console.log('danm')
-      this.$refs.danmaku.add()
+    async addDanmu(){
+    let message = {
+    avatar: this.userAvatar == "" ? this.site.touristAvatar : this.userAvatar,
+    nickname: this.userNickName == "" ? '游客' : this.userNickName,
+    messageContent: this.messageInput
+    }
+
+    if(this.messageInput.trim() == "")
+    {
+      this.$message({
+        'type':'warning',
+        'message':'弹幕内容不能为空！'
+      })
+    }
+      const res = await this.$API.message.sendMessage(message);
+      if(res.code === 200){
+        if(this.site.messageCheck)
+        {
+        this.$message({
+          type:'success',
+          message:'留言成功，正在审核中！'
+        })
+        }
+        else{
+          this.$message({
+          type:'success',
+          message:'留言成功！'
+        })
+        this.$refs.danmaku.add({avatar:message.avatar,name:message.nickname,messageContent:message.messageContent});
+        }
+        this.messageInput = "";
+      }
+      else
+      {
+        this.$message({
+          type:'error',
+          message:'发送弹幕失败！'
+        })
+      }
     },
+    async getMessageList(){
+      const res = await this.$API.message.getMessgelist();
+      if(res.code === 200){
+        this.danmus = res.data;
+      }
+      else
+      {
+        this.$message({
+          type:'error',
+          message:'获取弹幕列表失败！'
+        })
+      }
+    }
+
   },
   computed:{
-    ...mapState({
-      
-    })
+    site(){
+        return this.$store.state.site.site.siteConfig || {};
+    }, 
+    userNickName(){
+      return this.$store.state.user.userInfo.nickname || "";
+    },
+    userAvatar(){
+       return this.$store.state.user.avatar || "";
+    }
   }
 }
 </script>

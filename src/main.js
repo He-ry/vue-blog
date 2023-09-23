@@ -4,7 +4,9 @@ import router from '@/router'
 
 
 //element-ui按需引入：
-import { Pagination,
+import { 
+  Popover,
+  Pagination,
   Button,
   Form,
   FormItem,
@@ -25,6 +27,7 @@ import { Pagination,
   DropdownItem,
   Divider,
   Badge,
+  Scrollbar,
   Upload } from 'element-ui';
 //自定义组件（块）
 import CustomBlock from '@/components/CustomBlock'
@@ -32,9 +35,13 @@ Vue.component('CustomBlock', CustomBlock);
 //全局组件轮播图
 import MyCarousel from '@/components/MyCarousel'
 import MySideBar from '@/components/MySideBar'
+import MyEmoji from '@/components/Emoji'
+Vue.component(MyEmoji.name,MyEmoji);
 Vue.component(MyCarousel.name, MyCarousel);
 //element-ui组件
+Vue.component(Scrollbar.name, Scrollbar);
 Vue.component(Carousel.name, Carousel);
+Vue.component(Popover.name, Popover);
 Vue.component(CarouselItem.name,CarouselItem)
 Vue.component(Button.name,Button)
 Vue.component(Image.name,Image)

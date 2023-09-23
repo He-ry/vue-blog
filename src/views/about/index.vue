@@ -12,19 +12,17 @@
       </div>
     </div>
     <!--面包屑结束-->
-<div class="container">
-  <div class="row">
-    <div class="col-md-12 wow fadeInUp animated text-center">
-      <el-card class="hover-up transition-normal" style="height: 200px">
-        <div class="block pt-30">
-          <el-avatar :size="100" :src="authorAvatar"></el-avatar>
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12 wow fadeInUp animated text-center">
+          <el-card class="hover-up transition-normal" style="height: 200px">
+            <div class="block pt-30">
+              <el-avatar :size="100" :src="site.userAvatar"></el-avatar>
+            </div>
+          </el-card>
         </div>
-      </el-card>
+      </div>
     </div>
-  </div>
-</div>
-
-
   </div>
 </template>
 
@@ -36,8 +34,8 @@ export default {
     }
   },
   computed: {
-    authorAvatar() {
-      return this.$store.state.site.site.authorAvatar;
+    site() {
+        return this.$store.state.site.site.siteConfig || {};
     }
   },
 };

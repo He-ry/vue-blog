@@ -45,7 +45,7 @@
           <!-- 最热文章 -->
           <div class="sidebar-widget widget-latest-posts mb-50 wow fadeInUp animated">
               <div class="widget-header-1 position-relative mb-30">
-                  <h5 class="mt-5 mb-30">最热文章</h5>
+                  <h5 class="mt-5 mb-30">🔥热门文章</h5>
               </div>
               <div class="post-block-list post-module-1">
                   <ul class="list-post">
@@ -71,7 +71,7 @@
           <!-- 最新评论 -->
           <div class="sidebar-widget widget-latest-posts mb-50 wow fadeInUp animated">
               <div class="widget-header-1 position-relative mb-30">
-                  <h5 class="mt-5 mb-30">最新评论</h5>
+                  <h5 class="mt-5 mb-30">💬最新评论</h5>
               </div>
           </div>
 

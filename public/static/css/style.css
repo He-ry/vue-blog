@@ -450,7 +450,7 @@ blockquote ol:last-child{margin-bottom:0;}
 .comments-area .comment-list:last-child{padding-bottom:0px;}
 .comments-area .comment-list.left-padding{padding-left:25px;}
 .comments-area .thumb{margin-right:20px;}
-.comments-area .thumb img{width:70px;border-radius:50%;}
+.comments-area .thumb img{width:50px;border-radius:50%;}
 .comments-area .date{font-size:14px;color:#999999;margin-bottom:0;margin-left:20px;}
 .comments-area .comment{margin-bottom:10px;color:#777777;font-size:15px;}
 .comments-area .btn-reply{background-color:transparent;color:#888888;font-size:14px;display:block;font-weight:400;border-bottom:1px solid rgb(225,225,225);font-style:italic;}
