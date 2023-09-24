@@ -72,6 +72,8 @@
               </div>
           </div>
       </div>
+       
+          
   </div>
   <!--左侧卡片结束-->
 </template>
@@ -83,7 +85,8 @@ export default {
     return {
         topArticle:{},
         articleList:[],
-        count:0
+        count:0,
+
     }
   },
   mounted() {
@@ -110,7 +113,8 @@ export default {
                 type: 'error'
             })
         }
-    }
+    },
+
   },
 }
 </script>

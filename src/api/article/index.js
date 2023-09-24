@@ -28,3 +28,14 @@ export function getHotArticleList(){
     method:'get'
   })
 }
+
+//获取每天的文章数量
+export function getArticleCountDate(year){
+  return request({
+    url:'/article/countDate',
+    method:'get',
+    params:{
+      year:year
+    }
+  })
+}

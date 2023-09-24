@@ -157,12 +157,10 @@
             />
         </div>
          <MyEmoji @emoji-selected="handleEmojiSelected"></MyEmoji>
-        <input v-model="commentContext" type="email" class="form-control bg-white font-small" style="border-top-left-radius:40px;  border-bottom-left-radius: 40px;" placeholder="">
-        
-        <el-button class="btn bg-primary text-white" >发送</el-button>
-        
+        <textarea rows="4" cols="50"  v-model="commentContext" type="html" class="form-control bg-white font-small" style="border-top-left-radius:40px;  border-bottom-left-radius: 40px;" placeholder="">     
+        </textarea>
+        <el-button class="btn bg-primary text-white" @click.prevent="sendComment" >发送</el-button>    
         </form>
-
         <div class="comments-area entry-wraper mb-50">
           <div class="comment-list wow fadeIn animated">
             <div class="single-comment justify-content-between d-flex">
@@ -177,10 +175,8 @@
                      <h5 class="pb-10">
                         <a href="#">ARisen</a>
                       </h5>
-                  <p class="comment">
-                    名称：ARisen
-                    头像：http://airsen.oss-cn-beijing.aliyuncs.com/config/851b5780ff52db1d18cdaeb6f679dbd0.jpg
-                    颜色：#4E8CFF 链接：https://www.airsen.vip
+                  <p class="comment"   style="word-wrap: break-word; white-space: pre-line;">
+                  {{userinput}}
                   </p>
                   <div class="d-flex justify-content-between">
                     <div class="d-flex align-items-center">
@@ -306,12 +302,14 @@
           </div>
         </div>
         <!--评论结束-->
+       
       </el-card>
     </div>
   </div>
 </template>
 
 <script>
+
 export default {
   name: "friendLink",
   data() {
@@ -319,12 +317,15 @@ export default {
       selectedEmoji: null, // 存储选中的表情
       commentContext:'',
       linkList: [],
+      userinput:'',
     };
   },
   mounted() {
     this.getFriendList();
+
   },
   methods: {
+
     handleEmojiSelected(emoji) {
       // 处理选中的emoji
       this.selectedEmoji = emoji;
@@ -341,6 +342,10 @@ export default {
         });
       }
     },
+    sendComment(){
+        this.userinput = this.commentContext;
+    },
+
   },
   computed: {
     site() {
