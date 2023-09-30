@@ -15,7 +15,7 @@
                 <span>个人信息</span>
             </div>
             <div class="d-flex justify-content-center hover-up-2 transition-normal">
-              <el-avatar :size="70" :src="userInfo.avatar"></el-avatar>
+              <el-avatar class="author-avatar" :size="70" :src="userInfo.avatar"></el-avatar>
             </div>
             <el-divider></el-divider>
             <div>
@@ -479,4 +479,27 @@ export default {
 </script>
 
 <style>
+.author-avatar {
+  width: 100px;
+  height: 100px;
+  transform-origin: center;
+  filter: blur(0); /* 初始状态为清晰效果 */
+  transition: transform 0.5s ease, filter 0.5s ease; /* 添加 transform 和 filter 属性的过渡效果 */
+}
+
+.author-avatar:hover {
+  transform: scale(1.2) rotate(360deg); /* 鼠标移入时放大并旋转一圈 */
+  filter: blur(0); /* 悬停时立即清晰 */
+}
+
+.author-avatar:not(:hover) {
+  filter: blur(10px); /* 鼠标移出时立即模糊 */
+  animation: clearBlur 0.5s 0.5s forwards; /* 模糊立即生效，然后0.5秒后逐渐清晰 */
+}
+
+@keyframes clearBlur {
+  to {
+    filter: blur(0); /* 0.5秒后逐渐清晰 */
+  }
+}
 </style>

@@ -17,7 +17,7 @@
         <div class="col-md-12 wow fadeInUp animated text-center">
           <el-card class="hover-up transition-normal" style="height: 400px">
             <div class="block pt-30">
-              <el-avatar :size="100" :src="site.userAvatar"></el-avatar>
+              <el-avatar class="author-avatar"  :size="100" :src="site.authorAvatar"></el-avatar>
             </div>
             <el-scrollbar ref="scrollbar" style="height: 210px; width: 100%">
               <!--文章统计开始 -->
@@ -221,4 +221,30 @@ export default {
     overflow-x: scroll;
   }
 }
+.author-avatar {
+  width: 100px;
+  height: 100px;
+  transform-origin: center;
+  filter: blur(0); /* 初始状态为清晰效果 */
+  transition: transform 0.5s ease, filter 0.5s ease; /* 添加 transform 和 filter 属性的过渡效果 */
+}
+
+.author-avatar:hover {
+  transform: scale(1.2) rotate(360deg); /* 鼠标移入时放大并旋转一圈 */
+  filter: blur(0); /* 悬停时立即清晰 */
+}
+
+.author-avatar:not(:hover) {
+  filter: blur(10px); /* 鼠标移出时立即模糊 */
+  animation: clearBlur 0.5s 0.5s forwards; /* 模糊立即生效，然后0.5秒后逐渐清晰 */
+}
+
+@keyframes clearBlur {
+  to {
+    filter: blur(0); /* 0.5秒后逐渐清晰 */
+  }
+}
+
+
+
 </style>

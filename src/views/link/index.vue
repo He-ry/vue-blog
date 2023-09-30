@@ -157,12 +157,12 @@
             />
         </div>
          <MyEmoji @emoji-selected="handleEmojiSelected"></MyEmoji>
-        <textarea rows="4" cols="50"  v-model="commentContext" type="html" class="form-control bg-white font-small" style="border-top-left-radius:40px;  border-bottom-left-radius: 40px;" placeholder="">     
+        <textarea rows="4" cols="50"  v-model="commentContent" type="html" class="form-control bg-white font-small" style="border-top-left-radius:40px;  border-bottom-left-radius: 40px;" placeholder="">     
         </textarea>
-        <el-button class="btn bg-primary text-white" @click.prevent="sendComment" >发送</el-button>    
+        <el-button class="btn bg-primary text-white" @click.prevent="comment(parentId = null,replayId = null, toUid = null,commentContent = commentContent)" >发送</el-button>    
         </form>
         <div class="comments-area entry-wraper mb-50">
-          <div class="comment-list wow fadeIn animated">
+          <div class="comment-list wow fadeIn animated" v-for="(parentComment,index) in recordList" :key="parentComment.id">
             <div class="single-comment justify-content-between d-flex">
               <div class="user justify-content-between d-flex">
                 <div class="thumb">
@@ -172,132 +172,81 @@
                   />
                 </div>
                 <div class="desc">
-                     <h5 class="pb-10">
-                        <a href="#">ARisen</a>
-                      </h5>
-                  <p class="comment"   style="word-wrap: break-word; white-space: pre-line;">
-                  {{userinput}}
+                  <h5>
+                    <a href="#">{{parentComment.fromNickname}}</a>
+                  </h5>
+                  <p class="comment">
+                  {{parentComment.commentContent}}&nbsp;
+                  <svg @click="commentLike(parentComment.id)" t="1695696132900" class="icon pb-1" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="1461" width="18" height="18"><path d="M857.28 344.992h-264.832c12.576-44.256 18.944-83.584 18.944-118.208 0-78.56-71.808-153.792-140.544-143.808-60.608 8.8-89.536 59.904-89.536 125.536v59.296c0 76.064-58.208 140.928-132.224 148.064l-117.728-0.192A67.36 67.36 0 0 0 64 483.04V872c0 37.216 30.144 67.36 67.36 67.36h652.192a102.72 102.72 0 0 0 100.928-83.584l73.728-388.96a102.72 102.72 0 0 0-100.928-121.824zM128 872V483.04c0-1.856 1.504-3.36 3.36-3.36H208v395.68H131.36A3.36 3.36 0 0 1 128 872z m767.328-417.088l-73.728 388.96a38.72 38.72 0 0 1-38.048 31.488H272V476.864a213.312 213.312 0 0 0 173.312-209.088V208.512c0-37.568 12.064-58.912 34.72-62.176 27.04-3.936 67.36 38.336 67.36 80.48 0 37.312-9.504 84-28.864 139.712a32 32 0 0 0 30.24 42.496h308.512a38.72 38.72 0 0 1 38.048 45.888z" p-id="1462" fill="#1296db"></path></svg>
+                    {{parentComment.likeCount == 0 ? '' : parentComment.likeCount }}
                   </p>
-                  <div class="d-flex justify-content-between">
-                    <div class="d-flex align-items-center">
-                      <p class="date pr-15">2023-07-21 &nbsp;10:26:02</p>
-                      <svg 
-                        t="1695478362774"
-                        class="icon pb-1"
-                        viewBox="0 0 1024 1024"
-                        version="1.1"
-                        xmlns="http://www.w3.org/2000/svg"
-                        p-id="6117"
-                        width="20"
-                        height="20"
-                      >
-                        <path
-                          d="M884.875894 423.143253 646.970506 423.143253c92.185562-340.464205-63.516616-357.853247-63.516616-357.853247-65.993017 0-52.312436 52.182476-57.3031 60.881602 0 166.502152-176.849824 296.971645-176.849824 296.971645l0 472.171899c0 46.607504 63.516616 63.393819 88.433098 63.393819l357.452111 0c33.641191 0 61.036122-88.224344 61.036122-88.224344 88.434122-300.70569 88.434122-390.177444 88.434122-390.177444C944.657442 418.179195 884.875894 423.143253 884.875894 423.143253L884.875894 423.143253 884.875894 423.143253zM884.875894 423.143253"
-                          fill="#ABAEBD"
-                          p-id="6118"
-                        ></path>
-                        <path
-                          d="M251.671415 423.299819 109.214912 423.299819c-29.420053 0-29.873378 28.89612-29.873378 28.89612l29.420053 476.202703c0 30.309306 30.361495 30.309306 30.361495 30.309306L262.420223 958.707948c25.686009 0 25.458835-20.049638 25.458835-20.049638L287.879058 459.411271C287.879058 422.837284 251.671415 423.299819 251.671415 423.299819L251.671415 423.299819 251.671415 423.299819zM251.671415 423.299819"
-                          fill="#ABAEBD"
-                          p-id="6119"
-                        ></path>
-                      </svg>
-                       <a href="#" class="btn-reply ml-20">回复</a>
-                    </div>
-                     
-                  </div>
                 </div>
               </div>
-            </div>
-          </div>
-          <div class="comment-list wow fadeIn animated">
-            <div class="single-comment justify-content-between d-flex">
-              <div class="user justify-content-between d-flex">
-                <div class="thumb">
-                  <img
-                    src="http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg"
-                    alt=""
-                  />
-                </div>
-                <div class="desc">
-                  <p class="comment">
-                    Sed ac lorem felis. Ut in odio lorem. Quisque magna dui,
-                    maximus ut commodo sed, vestibulum ac nibh. Aenean a tortor
-                    in sem tempus auctor
-                  </p>
-                  <div class="d-flex justify-content-between">
+              <div class="ml-auto mt-auto">
+                <div class="d-flex justify-content-between ">
                     <div class="d-flex align-items-center">
-                      <h5>
-                        <a href="#">Agatha Christie</a>
-                      </h5>
-                      <p class="date">December 4, 2020 at 3:12 pm</p>
+                      <p class="date">{{parentComment.createTime}}</p>
                     </div>
                     <div class="reply-btn">
-                      <a href="#" class="btn-reply">Reply</a>
+                      <a   class="btn-reply" v-show="userInfo.id != parentComment.fromUid" @click="answerParent(index)">回复</a>
                     </div>
                   </div>
-                </div>
               </div>
             </div>
-            <div
-              class="single-comment depth-2 justify-content-between d-flex mt-50"
-            >
-              <div class="user justify-content-between d-flex">
-                <div class="thumb">
-                  <img
-                    src="http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg"
-                    alt=""
-                  />
-                </div>
-                <div class="desc">
-                  <p class="comment">
-                    Sed ac lorem felis. Ut in odio lorem. Quisque magna dui,
-                    maximus ut commodo sed, vestibulum ac nibh. Aenean a tortor
-                    in sem tempus auctor
-                  </p>
-                  <div class="d-flex justify-content-between">
-                    <div class="d-flex align-items-center">
-                      <h5>
-                        <a href="#">Steven</a>
-                      </h5>
-                      <p class="date">December 4, 2020 at 3:12 pm</p>
-                    </div>
-                    <div class="reply-btn">
-                      <a href="#" class="btn-reply">Reply</a>
-                    </div>
-                  </div>
-                </div>
+            <div v-show="parentComment.showReplyBox" :key="parentComment.id">
+              <div class="input-group form-subcriber mt-10 d-flex single-comment">
+              <MyEmoji @emoji-selected="handleEmojiSelected" ></MyEmoji>
+              <textarea rows="4" cols="50"  v-model="commentCommentParent" type="html" class="form-control bg-white font-small" style="border-top-left-radius:40px;  border-bottom-left-radius: 40px;" placeholder="">     
+              </textarea>
+              <el-button class="btn bg-primary text-white" @click.prevent="comment(parentId = parentComment.id,replayId = parentComment.id, toUid = parentComment.fromUid,commentContent = commentCommentParent)" >发送</el-button> 
               </div>
             </div>
-          </div>
-          <div class="comment-list wow fadeIn animated">
-            <div class="single-comment justify-content-between d-flex">
-              <div class="user justify-content-between d-flex">
-                <div class="thumb">
-                  <img
-                    src="http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg"
-                    alt=""
-                  />
-                </div>
-                <div class="desc">
-                  <p class="comment">
-                    Donec in ullamcorper quam. Aenean vel nibh eu magna gravida
-                    fermentum. Praesent eget nisi pulvinar, sollicitudin eros
-                    vitae, tristique odio.
-                  </p>
-                  <div class="d-flex justify-content-between">
-                    <div class="d-flex align-items-center">
-                      <h5>
-                        <a href="#">Danielle Steel</a>
-                      </h5>
-                      <p class="date">December 4, 2020 at 3:12 pm</p>
+            <!--子评论开始-->
+            <div   v-if="parentComment.replyVOList" v-for="(child,index) in parentComment.replyVOList" :key="child.id">
+              <div class="single-comment depth-2 justify-content-between d-flex mt-30">
+                    <div class="user justify-content-between d-flex" >
+                      <div class="thumb">
+                        <img
+                          :src="child.avatar"
+                          alt=""
+                        />
+                      </div>
+                      <div class="desc">
+                            <h5>
+                              <a href="#">{{child.fromUid == userInfo.id ? '我' :  child.toNickname }}&nbsp;&nbsp;</a>
+                                <a href="#" ><svg t="1695697346999" class="icon pb-1" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="8405" width="19" height="19"><path d="M761.856 405.504l-255.68-170.432A128 128 0 0 0 307.2 341.568v340.864a128 128 0 0 0 199.008 106.496l255.648-170.432a128 128 0 0 0 0-212.992z" p-id="8406"></path></svg>&nbsp;&nbsp;</a>
+                              <a href="#" style="color:#5869da">{{child.toUid == userInfo.id ? '我' : '@' + child.toNickname }}</a>
+                            </h5>
+                        <p class="comment">
+                          {{child.commentContent}}
+                          &nbsp;
+                        <svg @click="commentLike(child.id)" t="1695696132900" class="icon pb-1" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="1461" width="18" height="18"><path d="M857.28 344.992h-264.832c12.576-44.256 18.944-83.584 18.944-118.208 0-78.56-71.808-153.792-140.544-143.808-60.608 8.8-89.536 59.904-89.536 125.536v59.296c0 76.064-58.208 140.928-132.224 148.064l-117.728-0.192A67.36 67.36 0 0 0 64 483.04V872c0 37.216 30.144 67.36 67.36 67.36h652.192a102.72 102.72 0 0 0 100.928-83.584l73.728-388.96a102.72 102.72 0 0 0-100.928-121.824zM128 872V483.04c0-1.856 1.504-3.36 3.36-3.36H208v395.68H131.36A3.36 3.36 0 0 1 128 872z m767.328-417.088l-73.728 388.96a38.72 38.72 0 0 1-38.048 31.488H272V476.864a213.312 213.312 0 0 0 173.312-209.088V208.512c0-37.568 12.064-58.912 34.72-62.176 27.04-3.936 67.36 38.336 67.36 80.48 0 37.312-9.504 84-28.864 139.712a32 32 0 0 0 30.24 42.496h308.512a38.72 38.72 0 0 1 38.048 45.888z" p-id="1462" fill="#1296db"></path></svg>
+                          {{child.likeCount == 0 ? '' : child.likeCount }}
+                        </p>
+                      </div>
                     </div>
-                    <div class="reply-btn">
-                      <a href="#" class="btn-reply">Reply</a>
+                    <div class="ml-auto mt-auto">
+                    <div class="d-flex justify-content-between">
+                      <div class="d-flex align-items-center">
+                        <p class="date">{{child.createTime}}</p>
+                      </div>
+                      <div class="reply-btn">
+                        <a  class="btn-reply" v-show="userInfo.id != child.fromUid" @click="answerChild(parentComment.id,index)">回复</a>
+                      </div>
                     </div>
-                  </div>
-                </div>
+                    </div>
               </div>
+                 <div v-show="child.showReplyBox" :key="child.id">
+         <div class="single-comment depth-2 justify-content-between d-flex mt-10" >
+            <div class="input-group form-subcriber mt-10 d-flex single-comment">
+            <MyEmoji @emoji-selected="handleEmojiSelected" ></MyEmoji>
+            <textarea rows="4" cols="50"  v-model="commentContentChild" type="html" class="form-control bg-white font-small" style="border-top-left-radius:40px;  border-bottom-left-radius: 40px;" placeholder="">     
+            </textarea>
+            <el-button class="btn bg-primary text-white" @click.prevent="comment(parentComment.id,replayId = child.id, toUid = child.fromUid,commentContent = commentContentChild)" >发送</el-button> 
+            </div>
+            </div>
+                 </div>
+   
             </div>
           </div>
         </div>
@@ -307,7 +256,6 @@
     </div>
   </div>
 </template>
-
 <script>
 
 export default {
@@ -315,21 +263,39 @@ export default {
   data() {
     return {
       selectedEmoji: null, // 存储选中的表情
-      commentContext:'',
+      commentContent:'',
+      commentCommentParent:'',
+      commentContentChild:'',
       linkList: [],
       userinput:'',
+      recordList:[
+        {
+          replyVOList:[],
+        }
+      ]
     };
   },
   mounted() {
     this.getFriendList();
-
+    this.getCommentList();
   },
   methods: {
-
+    processRecordList() {
+      // 遍历recordList并为每个评论对象添加showReplyBox属性
+        this.recordList.forEach((item) => {
+        item.showReplyBox = false;
+        if(item.replyVOList)
+        {
+        item.replyVOList.forEach((item) => {
+          item.showReplyBox = false;
+        });
+        }
+      });
+    },
     handleEmojiSelected(emoji) {
       // 处理选中的emoji
       this.selectedEmoji = emoji;
-      this.commentContext += emoji;
+      this.commentContent += emoji;
     },
     async getFriendList() {
       const res = await this.$API.link.getFriendLinkList();
@@ -342,9 +308,89 @@ export default {
         });
       }
     },
-    sendComment(){
-        this.userinput = this.commentContext;
+    async getCommentList(){
+      const res = await this.$API.link.getCommentList(2,1,100);
+      if(res.code == 200)
+      {
+        this.recordList = res.data.recordList;
+        this.processRecordList();
+        console.log(this.recordList)
+      }
+      else{
+        this.$message({
+          type:'error',
+          message:'获取评论列表失败！'
+        })
+      }
     },
+    answerParent(index){
+      let item = this.recordList[index];
+      item.showReplyBox = item.showReplyBox ? false : true;
+      this.$set(this.recordList, index, item);
+    },
+    answerChild(parentId,index){
+      this.recordList.forEach((item) =>{
+        if(item.id == parentId)
+        {
+         let childItem = item.replyVOList[index];
+          console.log('childrenItem---------',childItem)
+         childItem.showReplyBox = !childItem.showReplyBox;
+         this.$set(item.replyVOList,index,childItem);
+         console.log('update',item.replyVOList[index])
+        }
+      })
+    },
+    //点赞某条评论
+    async commentLike(commentId){
+      const res = await this.$API.link.likeComment(commentId)
+      if(res.code == 200)
+      {
+        this.$message({
+          type:'success',
+          message:'点赞成功！'
+        })
+        this.getCommentList();
+      }
+      else{
+          this.$message({
+          type:'warning',
+          message:'操作过于频繁请稍后重试!'
+        })
+      }
+    },
+    //评论
+   async comment(parentId = null,replayId = null, toUid = null,commentContent = ''){
+  
+    let data = {
+      commentContent:commentContent,
+      commentType:2,
+      parentId:parentId,
+      replyId:replayId,
+      toUid:toUid,
+    }
+    console.log('id',data)
+    const  res = await this.$API.link.addComment(data);
+    if(res.code == 200){
+      console.log(this.site.commentCheck)
+      this.site.commentCheck == 0 ? this.$message({
+        type:'success',
+        message:'评论成功！'
+      }) : this.$message({
+        type:'success',
+        message:'评论成功！请等待管理员审核！'
+      })
+      this.getCommentList();
+      this.commentContent = ''
+      this.commentContentChild = '',
+      this.commentCommentParent = ''
+    }
+    else{
+      this.$message({
+        type:'error',
+        message:'评论失败！'
+      })
+    }
+   }
 
   },
   computed: {
@@ -353,6 +399,9 @@ export default {
     },
     userAvatar(){
         return this.$store.state.user.avatar || '';
+    },
+    userInfo(){
+        return this.$store.state.user.userInfo || '';
     }
   },
 };
@@ -516,4 +565,30 @@ textarea.form-control {
 .single-comment.depth-2 {
   margin-left: 50px;
 }
+
+@media screen and (max-width: 768px) {
+  .thumb img {
+    min-width: 30px; /* 调整头像大小为180px */
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .comment {
+    max-width: 100%; /* 最大宽度为容器的100% */
+  }
+}
+
+
 </style>
+
+/* 响应式布局回复列表的头像 */
+.comments-area .thumb img {
+    width: 47px;
+    border-radius: 50%;
+}
+/* 在移动端上的样式，屏幕宽度小于某个阈值时应用 */
+@media screen and (max-width: 768px) {
+    .comments-area .thumb img {
+        width: 120px; /* 在移动端上将宽度修改为 180px */
+    }
+}

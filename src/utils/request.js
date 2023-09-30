@@ -17,6 +17,7 @@ const requests = axios.create({
   //配置对象
   //基础路径，发送请求的时候路径当中会出现api
   baseURL:"/api",
+  // baseURL:"http://8.130.16.165:8989/",
   //代表请求的超时时间
   timeout:5000
 });
