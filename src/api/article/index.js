@@ -39,3 +39,12 @@ export function getArticleCountDate(year){
     }
   })
 }
+
+
+//获取编辑文章信息 /admin/article/edit/{articleId}
+export function getEditArticleInfo(articleId) {
+  return request({
+    url: `/admin/article/edit/${articleId}`,
+    method: 'get',
+  })
+}

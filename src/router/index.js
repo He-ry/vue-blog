@@ -49,12 +49,13 @@ let router = new VueRouter({
 // //全局守卫（前置守卫）在路由跳转之前判断是否可以进行跳转
 router.beforeEach(async (to, from, next) => {
   //获取网站配置信息：
-  const siteConfigKey = sessionStorage.getItem('siteConfigKey');
-  if(!siteConfigKey)
+  const siteConfig = sessionStorage.getItem('siteConfigKey');
+  console.log(siteConfig)
+  if(!siteConfig)
   {
     try {
       //获取网站配置信息，
-      await  store.dispatch('site/getSite');
+      await store.dispatch('site/getSite');
     } catch (error) {
       Vue.prototype.$message({
         type:'error',

@@ -28,7 +28,10 @@ import {
   Divider,
   Badge,
   Scrollbar,
-  Upload } from 'element-ui';
+  Upload,
+  Row,
+  Col
+} from 'element-ui';
 //自定义组件（块）
 import CustomBlock from '@/components/CustomBlock'
 Vue.component('CustomBlock', CustomBlock);
@@ -60,6 +63,8 @@ Vue.component(Form.name,Form)
 Vue.component(FormItem.name,FormItem)
 Vue.component(Upload.name,Upload)
 Vue.component(Badge.name,Badge)
+Vue.component(Row.name,Row)
+Vue.component(Col.name,Col)
 
 //方式二：挂在vue原型上，需要提前引入
 Vue.prototype.$msgbox = MessageBox;
@@ -76,12 +81,43 @@ Vue.component(MySideBar.name,MySideBar)
 import Chat from 'vue-beautiful-chat'
 Vue.use(Chat)
 //音乐播放器
-
-
+//
+// Vue.config.warnHandler = function (msg, vm, trace) {
+//   console.warn(msg);
+// }
 Vue.config.productionTip = false;
+
 //表单验证
 import "@/plugins/validate"
 
+//md富文本编辑器渲染
+import vuepressTheme from '@kangc/v-md-editor/lib/theme/vuepress.js';
+import '@kangc/v-md-editor/lib/theme/style/vuepress.css';
+import Prism from 'prismjs';
+import createLineNumbertPlugin from '@kangc/v-md-editor/lib/plugins/line-number/index';
+import createTipPlugin from '@kangc/v-md-editor/lib/plugins/tip/index';
+import createEmojiPlugin from '@kangc/v-md-editor/lib/plugins/emoji/index';
+import createTodoListPlugin from '@kangc/v-md-editor/lib/plugins/todo-list/index';
+import createCopyCodePlugin from '@kangc/v-md-editor/lib/plugins/copy-code/index';
+import createAlignPlugin from '@kangc/v-md-editor/lib/plugins/align';
+import '@kangc/v-md-editor/lib/plugins/copy-code/copy-code.css';
+import '@kangc/v-md-editor/lib/plugins/todo-list/todo-list.css';
+import '@kangc/v-md-editor/lib/plugins/emoji/emoji.css';
+import '@kangc/v-md-editor/lib/style/preview-html.css';
+import VMdPreview from '@kangc/v-md-editor/lib/preview';
+import '@kangc/v-md-editor/lib/style/preview.css';
+
+VMdPreview.use(vuepressTheme, {
+  Prism,
+  config: {
+    toc: {
+      includeLevel: [1, 2, 3, 4, 5],
+    },
+  },
+}).use(createLineNumbertPlugin()).use(createTipPlugin()).use(createEmojiPlugin()).use(createTodoListPlugin()).use(createCopyCodePlugin())
+.use(createAlignPlugin());
+
+Vue.use(VMdPreview);
 
 //引入相关API请求
 import API from '@/api'

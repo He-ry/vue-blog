@@ -16,7 +16,7 @@ const store = new Vuex.Store({
   plugins: [createPersistedState({
     storage: window.sessionStorage,//会话存储网站配置信息
     key: 'siteConfigKey', // 存储 'site' 模块的键
-    paths: ['site'], // 指定要存储的模块路径
+    // paths: ['site'], // 指定要存储的模块路径
   })]
 })
 
