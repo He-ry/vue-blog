@@ -11,14 +11,14 @@
 <script>``
 import Header from './components/Header'
 import Footer from './components/Footer'
-// import {startSakura} from '@/utils/fullPageSakura'
+import {startSakura} from '@/utils/fullPageSakura'
 export default {
   name: 'App',
   mounted() {
     //获取网站配置信息
     // this.getSiteConfig();
     //樱花特效
-    // startSakura();
+    startSakura();
   },
   components: {
     Header,
