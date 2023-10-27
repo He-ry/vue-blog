@@ -13,52 +13,6 @@
               ></a> -->
             </div>
             <div class="col-md-9 col-xs-6 text-right header-top-right">
-              <ul class="list-inline nav-topbar d-none d-md-inline">
-                <li class="list-inline-item menu-item-has-children">
-                  <a href="#">页面</a>
-                  <ul class="sub-menu font-small">
-                    <li class="menu-item-has-children">
-                      <a href="#">Pages</a>
-                      <ul class="sub-menu font-small">
-                        <li><a href="page-about.html">About</a></li>
-                        <li><a href="page-contact.html">Contact</a></li>
-                        <li><a href="page-typography.html">Typography</a></li>
-                        <li><a href="page-register.html">Register</a></li>
-                        <li><a href="page-login.html">Login</a></li>
-                        <li><a href="page-search.html">Search</a></li>
-                        <li><a href="page-author.html">Author</a></li>
-                        <li><a href="page-404.html">404 page</a></li>
-                      </ul>
-                    </li>
-                    <li class="menu-item-has-children">
-                      <a href="#">Category</a>
-                      <ul class="sub-menu font-small">
-                        <li><a href="category-list.html">List layout</a></li>
-                        <li><a href="category-grid.html">Grid layout</a></li>
-                        <li>
-                          <a href="category-masonry.html">Masonry layout</a>
-                        </li>
-                        <li><a href="category-big.html">Big layout</a></li>
-                      </ul>
-                    </li>
-                    <li class="menu-item-has-children">
-                      <a href="#">Single post</a>
-                      <ul class="sub-menu font-small">
-                        <li><a href="single.html">Default</a></li>
-                        <li><a href="single-2.html">Big image</a></li>
-                        <li><a href="single-3.html">Left image</a></li>
-                        <li><a href="single-4.html">With sidebar</a></li>
-                      </ul>
-                    </li>
-                  </ul>
-                </li>
-                <li class="list-inline-item">
-                  <a href="#"
-                    ><i class="elegant-icon icon_document_alt mr-5"></i
-                    >文档</a
-                  >
-                </li>
-              </ul>
               <span
                 class="vertical-divider mr-20 ml-20 d-none d-md-inline"
               ></span>
@@ -77,13 +31,6 @@
               >
                 <i class="elegant-icon icon_profile mr-5"></i>登录
               </button>
-              <!-- <button
-                v-if="Object.keys(userInfo).length != 0"
-                class="btn btn-radius bg-primary text-white ml-15 font-small box-shadow"
-                @click="logout"
-              >
-                <i class="elegant-icon icon_profile mr-5"></i>退出登录
-              </button> -->
               <div class="d-flex align-items-center">
                 <a @click="openSideBar"  v-if="Object.keys(userInfo).length != 0" class="d-flex align-items-center"><el-avatar :size="40" :src="userInfo.avatar"></el-avatar></a>  
               </div>
@@ -98,34 +45,29 @@
             <nav>
               <!--PC端菜单-->
               <ul class="main-menu d-none d-lg-inline font-small">
-                <li class="menu-item-has-children">
-                  <a href="index.html">
-                    <i class="elegant-icon icon_house_alt mr-5"></i> 首页</a
+                <li :class="currentItem('/home')">
+                  <router-link to="/home">
+                    <i class="elegant-icon icon_house_alt mr-5"></i> 首页</router-link
                   >
-                  <ul class="sub-menu text-muted font-small">
-                    <li><a href="index.html">默认首页</a></li>
-                    <li><a href="home-2.html">首页2</a></li>
-                    <li><a href="home-3.html">首页3</a></li>
-                  </ul>
                 </li>
                 <li class="menu-item-has-children">
                   <a href="index.html">
                     <i class="elegant-icon icon_document mr-5"></i> 文章</a
                   >
-                  <ul class="sub-menu text-muted font-small">
-                    <li>
+                  <ul class="sub-menu text-muted font-small current-item">
+                    <li class="current-item">
                       <router-link to="/archive">
                         <i class="elegant-icon icon_archive_alt mr-5"></i>
                         归档</router-link
                       >
                     </li>
-                    <li>
+                    <li :class="currentItem('category')">
                       <router-link to="/category">
                         <i class="elegant-icon icon_grid-3x3 mr-5"></i>
                         分类</router-link
                       >
                     </li>
-                    <li>
+                    <li :class="currentItem('tag')">
                       <router-link to="/tag"
                         ><i class="elegant-icon icon_tags mr-5"></i>
                         标签</router-link
@@ -134,7 +76,7 @@
                   </ul>
                 </li>
                 <li class="menu-item-has-children">
-                  <router-link to="">
+                  <router-link to="" :class="currentItem('album')">
                     <i class="elegant-icon icon_images mr-5"></i>
                     相册</router-link
                   >
@@ -147,69 +89,82 @@
                     </li>
                   </ul>
                 </li>
-                <li class="current-item">
-                 <router-link to="/link"
+                <li :class="currentItem('link')">
+                 <router-link to="/link" @click="changeActive('currentFriend')"
                     ><i class="elegant-icon icon_link_alt mr-5"></i>友链</router-link
                   >
                 </li>
-                <li>
+                <li :class="currentItem('barrage')">
                   <router-link to="/barrage"
                     ><i class="elegant-icon icon_comment mr-5"></i
                     >留言</router-link
                   >
                 </li>
-                <li>
+                <li :class="currentItem('about')" >
                   <router-link to="/about"
                     ><i class="elegant-icon icon_profile mr-5"></i
                     >关于</router-link
                   >
                 </li>
-                <!-- <li><a href="category-big.html">Hotels</a></li>
-                <li><a href="category.html">Review</a></li>
-                <li><a href="category.html">Healthy </a></li>
-                <li><a href="category.html">Lifestyle</a></li>
-                <li><a href="category.html">Blog</a></li> -->
               </ul>
               <!--移动端菜单-->
               <ul id="mobile-menu" class="d-block d-lg-none text-muted">
+                <li class="menu-item-has-children" >
+                    <router-link to="/home">
+                    <i class="elegant-icon icon_house_alt mr-5"></i> 首页</router-link
+                  >
+                </li>
                 <li class="menu-item-has-children">
-                  <a href="index.html">Home</a>
-                  <ul class="sub-menu text-muted font-small">
-                    <li><a href="index.html">Home default</a></li>
-                    <li><a href="home-2.html">Homepage 2</a></li>
-                    <li><a href="home-3.html">Homepage 3</a></li>
+                  <a href="index.html">
+                    <i class="elegant-icon icon_document mr-5"></i> 文章</a
+                  >
+                  <ul class="sub-menu font-small">
+                    <li>
+                         <router-link  to="/archive">
+                        <i class="elegant-icon icon_archive_alt mr-5"></i>
+                        归档</router-link>
+                    </li>
+                    <li>
+                       <router-link to="/category">
+                        <i class="elegant-icon icon_grid-3x3 mr-5"></i>
+                        分类</router-link
+                      >
+                    </li>
+                    <li>
+                       <router-link to="/tag"
+                        ><i class="elegant-icon icon_tags mr-5"></i>
+                        标签</router-link
+                      >
+                    </li>
                   </ul>
                 </li>
                 <li class="menu-item-has-children">
-                  <a href="#">Pages</a>
+                  <a class="elegant-icon icon_images mr-5">  &nbsp;相册</a>
                   <ul class="sub-menu font-small">
-                    <li><a href="page-about.html">About</a></li>
-                    <li><a href="page-contact.html">Contact</a></li>
-                    <li><a href="page-typography.html">Typography</a></li>
-                    <li><a href="page-register.html">Register</a></li>
-                    <li><a href="page-login.html">Login</a></li>
-                    <li><a href="page-search.html">Search</a></li>
-                    <li><a href="page-author.html">Author</a></li>
-                    <li><a href="page-404.html">404 page</a></li>
+               <li v-for="(item,index) in albumList" :key="item.id" >
+                      <router-link :to="'/album/' + item.id + '/' + item.albumName"
+                        ><i class="elegant-icon icon_image mr-5"></i>
+                        {{item.albumName}}</router-link
+                      >
+                    </li>
                   </ul>
                 </li>
                 <li class="menu-item-has-children">
-                  <a href="#">Category</a>
-                  <ul class="sub-menu font-small">
-                    <li><a href="category-list.html">List layout</a></li>
-                    <li><a href="category-grid.html">Grid layout</a></li>
-                    <li><a href="category-masonry.html">Masonry layout</a></li>
-                    <li><a href="category-big.html">Big layout</a></li>
-                  </ul>
+                       <router-link to="/link" @click="changeActive('currentFriend')"
+                    ><i class="elegant-icon icon_link_alt mr-5"></i>&nbsp;友链</router-link
+                  >
                 </li>
-                <li class="menu-item-has-children">
-                  <a href="#">Single post</a>
-                  <ul class="sub-menu font-small">
-                    <li><a href="single.html">Default</a></li>
-                    <li><a href="single-2.html">Big image</a></li>
-                    <li><a href="single-3.html">Left image</a></li>
-                    <li><a href="single-4.html">With sidebar</a></li>
-                  </ul>
+                     <li class="menu-item-has-children">
+                            <router-link to="/barrage"
+                    ><i class="elegant-icon icon_comment mr-5"></i
+                    > &nbsp;留言</router-link
+                  >
+                </li>
+                     <li class="menu-item-has-children">
+                       <router-link to="/about"
+                    ><i class="elegant-icon icon_profile mr-5"></i
+                    > &nbsp;关于</router-link
+                  >
                 </li>
               </ul>
             </nav>
@@ -253,7 +208,9 @@ export default {
       bilbili:"",
       github:"",
       gitee:"",
-      albumList:[]
+      currentFriend:'',
+      currentMessage:'',
+      currentAbout:'',
     };
   },
   mounted() {
@@ -266,6 +223,9 @@ export default {
       this.$route.path == "/search"
         ? this.$router.go(-1)
         : this.$router.push("/search");
+    },
+    change(id){
+      console.log('testst4eds')
     },
     //侧边栏是否显示
     changSideBarState() {
@@ -296,6 +256,12 @@ export default {
     login() {
       this.$router.push("/login");
     },
+    currentItem(path) {
+      // 使用$route对象检查当前路由是否包含"/about"，如果包含则添加 "current-item" 类
+      return {
+        'current-item': this.$route.path.includes(path)
+      };
+    }
   },
   computed: {
     ...mapState({
@@ -303,7 +269,11 @@ export default {
     }),
     site() {
         return this.$store.state.site.site.siteConfig || {};
+    },
+    albumList(){
+      return this.$store.state.site.site.siteConfig.albumVOList || [];
     }
+
   },
 };
 </script>

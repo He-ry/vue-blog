@@ -13,12 +13,12 @@
                         </div>
                         <div class="col-md-8 text-md-right font-small align-self-center">
                             <p class="d-inline-block mr-5 mb-0"><i class="elegant-icon  icon_tag_alt mr-5 text-muted"></i>热门标签:</p>
-                            <ul class="list-inline d-inline-block tags">
+                            <!-- <ul class="list-inline d-inline-block tags">
                                 <li class="list-inline-item"><a href="#"># Covid-19</a></li>
                                 <li class="list-inline-item"><a href="#"># Inspiration</a></li>
                                 <li class="list-inline-item"><a href="#"># Work online</a></li>
                                 <li class="list-inline-item"><a href="#"># Stay home</a></li>
-                            </ul>
+                            </ul> -->
                         </div>
                     </div>
                 </div>
@@ -36,6 +36,7 @@
 </template>
 
 <script>
+import {getRecentCommentList} from '@/api/article'
 //引入对应的组件
 import LeftCard from '@/views/home/leftcard'
 import RightCard from '@/views/home/rightcard'
@@ -47,8 +48,22 @@ export default {
     },
     data() {
     return {
+        comments:[]
     }
   },
+  methods: {
+    recentComment(){
+        getRecentCommentList().then((res)=>{
+            if(res.code == 200){
+                this.comments = res.data.recordList;
+            }
+        })
+    },
+  },
+  mounted() {
+    // this.recentComment();
+  }
+
 }
 </script>
 

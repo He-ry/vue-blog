@@ -20,9 +20,25 @@
 //路由配置信息
 export default [
   {
-    name:'home',
     path:'/',
     component:()=>import('@/views/home'),
+    meta:{
+      show:true
+    },
+    retirect:'/home'
+  },
+  {
+    name:'home',
+    path:'/home',
+    component:()=>import('@/views/home'),
+    meta:{
+      show:true
+    },
+  },
+  {
+    name:'article',
+    path:'/article/:articleId',
+    component:()=>import('@/views/article'),
     meta:{
       show:true
     },

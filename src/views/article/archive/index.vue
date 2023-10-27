@@ -35,14 +35,13 @@
                 class="post-title mb-15 text-limit-2-row font-medium"
                 style="width: 100%"
               >
-                <a style="width: 100%" href="single.html"
-                  >{{item.articleTitle}}</a
+                <router-link style="width: 100%" :to="`/article/${item.id}`"
+                  >{{item.articleTitle}}</router-link
                 >
               </h6>
               <div
                 class="entry-meta meta-1 float-left font-x-small text-uppercase"
               >
-                <!-- <span class="post-on">27 Jan</span> -->
                 <span class="post-by has-dot">浏览量：{{item.viewCount}}</span>
               </div>
             </div>
@@ -85,10 +84,7 @@ export default {
   },
   methods:{
     detail(){
-      this.$message({
-        message: '开发中.',
-        type: 'warning'
-      });
+      
     },
     async getArchives(pager = 1){
       this.current = pager;

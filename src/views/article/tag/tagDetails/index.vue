@@ -17,13 +17,7 @@
                     <article class="col-md-4 mb-30 wow fadeInUp  animated" v-for="(item,index) in tagArticles" :key="item.id">
                         <div class="post-card-1 border-radius-10 hover-up">
                         <div class="post-thumb thumb-overlay img-hover-slide position-relative bg-image" :style="`background-image: url(${item.articleCover})`">
-                            <a class="img-link" href="single.html"></a>
-                            <ul class="social-share">
-                                <!-- <li><a href="#"><i class="elegant-icon social_share"></i></a></li>
-                                <li><a class="fb" href="#" title="Share on Facebook" target="_blank"><i class="elegant-icon social_facebook"></i></a></li>
-                                <li><a class="tw" href="#" target="_blank" title="Tweet now"><i class="elegant-icon social_twitter"></i></a></li>
-                                <li><a class="pt" href="#" target="_blank" title="Pin it"><i class="elegant-icon social_pinterest"></i></a></li> -->
-                            </ul>
+                            <router-link class="img-link" :to="`/article/${item.id}`"></router-link>
                         </div>
                             <div class="post-content p-30">
                                 <div class="entry-meta meta-0 font-small mb-10">
@@ -31,7 +25,7 @@
                                 </div>
                                 <div class="d-flex post-card-content">
                                     <h5 class="post-title mb-20 font-weight-900">
-                                        <a href="/" >{{item.articleTitle}}</a>
+                                        <router-link :to="`/article/${item.id}`" >{{item.articleTitle}}</router-link>
                                     </h5>
                                     <div class="entry-meta meta-1 float-left font-x-small text-uppercase">
                                         <span class="post-on">{{item.createTime}}</span>
@@ -59,10 +53,10 @@
       </div>
     </div>
     <div >
-      <div class="container">
+      <!-- <div class="container"> -->
         <!-- <v-md-editor :value="markdown" mode="preview"></v-md-editor> -->
-         <v-md-preview :text="markdown"></v-md-preview>
-      </div>
+         <!-- <v-md-preview :text="markdown"></v-md-preview> -->
+      <!-- </div> -->
       
     </div>
         

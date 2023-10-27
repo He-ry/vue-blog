@@ -22,7 +22,7 @@
               <div class="post-content-overlay">
                 <div class="container">
                   <div class="entry-meta meta-0 font-small mb-20">
-                    <a href="category.html" tabindex="0"
+                    <!-- <a href="category.html" tabindex="0"
                       ><span class="post-cat text-info text-uppercase"
                         >生活方式</span
                       ></a
@@ -31,7 +31,7 @@
                       ><span class="post-cat text-warning text-uppercase"
                         >目的地</span
                       ></a
-                    >
+                    > -->
                   </div>
                   <h1 class="post-title mb-20 font-weight-900">
                     <!-- 添加用于打字效果的span -->
@@ -45,8 +45,8 @@
                   <div
                     class="entry-meta meta-1 font-small text-white mt-10 pr-5 pl-5"
                   >
-                    <span class="post-on">2020年9月15日</span>
-                    <span class="hit-count has-dot">23k 浏览量</span>
+                    <!-- <span class="post-on">2020年9月15日</span>
+                    <span class="hit-count has-dot">23k 浏览量</span> -->
                   </div>
                 </div>
               </div>

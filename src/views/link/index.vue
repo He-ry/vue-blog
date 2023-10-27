@@ -167,7 +167,7 @@
               <div class="user justify-content-between d-flex">
                 <div class="thumb">
                   <img
-                    src="http://s05u67537.hn-bkt.clouddn.com//avatar/2023/09/16/115fc17d780240559472878470fe8a67.jpg"
+                    :src="parentComment.avatar"
                     alt=""
                   />
                 </div>
@@ -354,7 +354,7 @@ export default {
       else{
           this.$message({
           type:'warning',
-          message:'操作过于频繁请稍后重试!'
+          message:res.msg
         })
       }
     },
@@ -367,6 +367,13 @@ export default {
       parentId:parentId,
       replyId:replayId,
       toUid:toUid,
+    }
+    if(data.commentContent.trim() == ''){
+      this.$message({
+        type:'warning',
+        message:'评论内容不能为空！'
+      })
+      return;
     }
     console.log('id',data)
     const  res = await this.$API.link.addComment(data);
@@ -385,10 +392,12 @@ export default {
       this.commentCommentParent = ''
     }
     else{
+      if(res.msg == '未登录'){
       this.$message({
         type:'error',
-        message:'评论失败！'
+        message: '请先登录！'
       })
+      }
     }
    }
 

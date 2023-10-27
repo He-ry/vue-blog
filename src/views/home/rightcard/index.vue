@@ -1,7 +1,7 @@
 <template>
   <!--右侧卡片开始-->
-  <div class="col-lg-4">
-      <div class="widget-area" >
+  <div class="col-lg-4 mb-20">
+      <div class="widget-area  right-card-container" >
           <div class="sidebar-widget widget-about mb-50 pt-30 pr-30 pb-30 pl-30 bg-white border-radius-5 has-border wow fadeInUp animated hover-up transition-normal">
              <div class="d-flex  justify-content-center align-items-center">
                 <img class="about-author-img mb-25 mx-auto my-auto w-20 h-20"  :src="siteConfig.authorAvatar" alt="">
@@ -52,7 +52,7 @@
                       <li class="mb-30 wow fadeInUp animated" v-for="(article,index) in hotArticles" :key="article.id">
                           <div class="d-flex bg-white has-border p-25 hover-up transition-normal border-radius-5">
                               <div class="post-content media-body">
-                                  <h6 class="post-title mb-15 text-limit-2-row font-medium"><a href="single.html">{{article.articleTitle}}</a></h6>
+                                  <h6 class="post-title mb-15 text-limit-2-row font-medium"><router-link :to="`/article/${article.id}`">{{article.articleTitle}}</router-link></h6>
                                   <div class="entry-meta meta-1 float-left font-x-small text-uppercase">
                                       <span class="post-on">{{article.category.categoryName}}</span>
                                       <span class="post-by has-dot">{{article.articleViews}}次浏览量</span>
@@ -68,13 +68,35 @@
                   </ul>
               </div>
           </div>
+          
           <!-- 最新评论 -->
           <div class="sidebar-widget widget-latest-posts mb-50 wow fadeInUp animated">
               <div class="widget-header-1 position-relative mb-30">
                   <h5 class="mt-5 mb-30">💬最新评论</h5>
               </div>
+            <div class="post-block-list post-module-1">
+                  <ul class="list-post">
+                      <li class="mb-30 wow fadeInUp animated" v-for="(comment,index) in comments" :key="comment.id">
+                          <div class="d-flex bg-white has-border p-25 hover-up transition-normal border-radius-5">
+                                      <div class="post-thumb post-thumb-80 d-flex mr-15 border-radius-5 img-hover-scale overflow-hidden">
+                                  <!-- <a class="color-white" href="single.html"> -->
+                                      <img :src="comment.avatar" alt="" style="border-radius:50%;width:75px;height:75px">
+                                  <!-- </a> -->
+                              </div>
+                              <div class="post-content media-body">
+                                  <h6 class="post-title mb-15 text-limit-2-row font-medium"><a href="single.html">{{comment.commentContent}}</a></h6>
+                                  <div class="entry-meta meta-1 float-left font-x-small text-uppercase">
+                                      <!-- <span class="post-on">{{comment.createTime}}</span> -->
+                                       <h6 class="post-title mb-15 text-limit-2-row font-medium"><a href="single.html">{{comment.createTime}}</a></h6>
+                                      <!-- <span class="post-by has-dot">{{comment.id}}次浏览量</span> -->
+                                  </div>
+                              </div>
+                    
+                          </div>
+                      </li>
+                  </ul>
+              </div>
           </div>
-
       </div>
   </div>
   <!--右侧卡片结束-->
@@ -83,6 +105,7 @@
 <script>
 // import { site } from '@/api/site';
 import {mapState} from 'vuex';
+import {getRecentCommentList} from '@/api/article'
 export default {
   name: 'RightCard',
   data() {
@@ -93,6 +116,7 @@ export default {
         // tagCount:0,
         // viewCount:0,
         hotArticles:[],
+        comments:[],
         // site:{},
     }
   },
@@ -119,6 +143,13 @@ export default {
             })
         }
     },
+    recentComment(){
+        getRecentCommentList().then((res)=>{
+            if(res.code == 200){
+                this.comments = res.data;
+            }
+        })
+    }
     // formatDate(dateTimeString) {
     //   const date = new Date(dateTimeString);
     //   return date.toISOString().split('T')[0];
@@ -136,6 +167,18 @@ export default {
   },
   mounted() {
     this.getHotArticleList();
+    if(this.$route.params.articleId != null)
+    {
+        this.$API.article.getRecentComment(this.$route.params.articleId).then((res)=>{
+            if(res.code == 200){
+                this.comments = res.data;
+            }
+        })
+    }else
+    {
+        this.recentComment();
+    }
+    
   }
 }
 </script>
@@ -144,4 +187,13 @@ export default {
     h5:hover {
         cursor: pointer;
     }
+    .post-module-1 .post-thumb {
+         box-shadow: 0px 0px 0 var(--color-grey);
+}
+
+.right-card-container {
+  position: -webkit-sticky; /* 兼容性前缀 */
+  position: sticky;
+  top: 70px; /* 当滚动到离顶部20像素的位置时停止滚动 */
+}
 </style>

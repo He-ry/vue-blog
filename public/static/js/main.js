@@ -17,31 +17,31 @@
         });
     };
 
-    // // Off canvas sidebar
-    // var OffCanvas = function() {
-    //     $('#off-canvas-toggle').on('click', function() {
-    //         $('body').toggleClass("canvas-opened");
-    //     });
+    // Off canvas sidebar
+    var OffCanvas = function() {
+        $('#off-canvas-toggle').on('click', function() {
+            $('body').toggleClass("canvas-opened");
+        });
 
-    //     $('.dark-mark').on('click', function() {
-    //         $('body').removeClass("canvas-opened");
-    //     });
-    //     $('.off-canvas-close').on('click', function() {
-    //         $('body').removeClass("canvas-opened");
-    //     });
-    // };
+        $('.dark-mark').on('click', function() {
+            $('body').removeClass("canvas-opened");
+        });
+        $('.off-canvas-close').on('click', function() {
+            $('body').removeClass("canvas-opened");
+        });
+    };
 
-    // // Search form
-    // var openSearchForm = function() {
-    //     $('button.search-icon').on('click', function() {
-    //         $('body').toggleClass("open-search-form");
-    //         $('.mega-menu-item').removeClass("open");
-    //         $("html, body").animate({ scrollTop: 0 }, "slow");
-    //     });
-    //     $('.search-close').on('click', function() {
-    //         $('body').removeClass("open-search-form");
-    //     });
-    // };
+    // Search form
+    var openSearchForm = function() {
+        $('button.search-icon').on('click', function() {
+            $('body').toggleClass("open-search-form");
+            $('.mega-menu-item').removeClass("open");
+            $("html, body").animate({ scrollTop: 0 }, "slow");
+        });
+        $('.search-close').on('click', function() {
+            $('body').removeClass("open-search-form");
+        });
+    };
 
     // 移动端菜单
     var mobileMenu = function() {
@@ -236,19 +236,7 @@
         });
     };
 
-    // Scroll up to top
-    var scrollToTop = function() {
-        $.scrollUp({
-            scrollName: 'scrollUp', // Element ID
-            topDistance: '300', // Distance from top before showing element (px)
-            topSpeed: 300, // Speed back to top (ms)
-            animation: 'fade', // Fade, slide, none
-            animationInSpeed: 200, // Animation in speed (ms)
-            animationOutSpeed: 200, // Animation out speed (ms)
-            scrollText: '<i class="elegant-icon arrow_up"></i>', // Text for element
-            activeOverlay: false, // Set CSS color to display scrollUp active point, e.g '#00FFFF'
-        });
-    };
+
 
     //VSticker
     var VSticker = function() {
@@ -269,9 +257,9 @@
     };
 
     //sidebar sticky
-    var stickySidebar = function() {
-        $('.sticky-sidebar').theiaStickySidebar();
-    };
+    // var stickySidebar = function() {
+    //     $('.sticky-sidebar').theiaStickySidebar();
+    // };
 
     //Custom scrollbar
     // var customScrollbar = function() {
@@ -393,28 +381,16 @@
         });
     }
 
-    /* WOW active */
-    new WOW().init();
-
     //Load functions
     $(document).ready(function() {
-        // openSearchForm();
-        // OffCanvas();
-        // customScrollbar();
         magPopup();
-        scrollToTop();
         headerSticky();
-        stickySidebar();
         customSlickSlider();
         megaMenu();
         mobileMenu();
         typeWriter();
         WidgetSubMenu();
-        scrollProgress();
-        masonryGrid();
-        niceSelectBox();
-        moreArticles();
-        VSticker();
+
     });
 
 })(jQuery);
