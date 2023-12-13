@@ -51,8 +51,8 @@
                   >
                 </li>
                 <li class="menu-item-has-children">
-                  <a href="index.html">
-                    <i class="elegant-icon icon_document mr-5"></i> 文章</a
+                  <router-link :to="`/home`">
+                    <i class="elegant-icon icon_document mr-5"></i> 文章</router-link
                   >
                   <ul class="sub-menu text-muted font-small current-item">
                     <li class="current-item">

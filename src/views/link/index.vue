@@ -407,7 +407,7 @@ export default {
       return this.$store.state.site.site.siteConfig || {};
     },
     userAvatar(){
-        return this.$store.state.user.avatar || '';
+        return this.$store.state.user.avatar || this.$store.state.site.site.siteConfig.touristAvatar || '';
     },
     userInfo(){
         return this.$store.state.user.userInfo || '';

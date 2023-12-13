@@ -21,7 +21,7 @@
         >
         <template v-slot:dm="{ index, danmu }">
           <div :style="`background-color: ${getRandomColor()};`" class="barrage-message">
-                <img :src="danmu.avatar" class="avatar" alt="头像" />
+                <img :src="danmu.avatar" class="avatar"   />
                 <span>{{ danmu.messageContent }}</span>
               </div>
         </template>
@@ -56,7 +56,7 @@ export default {
       ],
       messageList:[],
       messageInput:"",
-      backImgUrl:"http://s21ql62im.hd-bkt.clouddn.com/article/_20230830003047.png",
+      backImgUrl:"",
       // Define an array of custom colors
         customColors: [
         'rgb(236, 245, 255)',
@@ -72,6 +72,7 @@ export default {
   mounted(){
     this.getMessageList();
     this.addToList();
+    this.getPaper();
   },
   methods:{
     addToList() {
@@ -134,6 +135,21 @@ export default {
           message:'获取弹幕列表失败！'
         })
       }
+    },
+    getPaper(){
+      //获取留言壁纸
+      this.$API.photo.getWallpaper().then(res=>{
+        if(res.code === 200){
+          this.backImgUrl = res.data;
+        }
+        else
+        {
+          this.$message({
+            type:'error',
+            message:'获取留言壁纸失败！'
+          })
+        }
+      })
     }
 
   },

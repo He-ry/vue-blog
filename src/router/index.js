@@ -48,9 +48,9 @@ let router = new VueRouter({
 
 // //全局守卫（前置守卫）在路由跳转之前判断是否可以进行跳转
 router.beforeEach(async (to, from, next) => {
-  //获取网站配置信息：
+  //获取网站配置信息：   
   const siteConfig = sessionStorage.getItem('siteConfigKey');
-  console.log(siteConfig)
+  console.log("\n %c Inkexpress作者：何如意，欢迎访问： %c https://gitee.com/ruyi-he \n","color: #fadfa3; background: #030307; padding:5px 0;","background: #fadfa3; padding:5px 0;")
   if(!siteConfig)
   {
     try {

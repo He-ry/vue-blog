@@ -11,3 +11,11 @@ export function getPhotoByAlbumId(albumId){
     }
   })
 }
+
+//获取留言壁纸 /message/wallpaper
+export function getWallpaper(){
+  return request({
+    url:'/message/wallpaper',
+    method:'get'
+  })
+}

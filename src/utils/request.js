@@ -9,8 +9,6 @@ import "nprogress/nprogress.css"
 //当前模块中引入store
 import store from '@/store'
 
-console.log(nprogress);
-
 //1、利用axios对象的方法create创建一个axios实例
 //2、request就是axios，只不过稍微配置一下
 const requests = axios.create({

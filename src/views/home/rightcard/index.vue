@@ -68,7 +68,7 @@
                   </ul>
               </div>
           </div>
-          
+
           <!-- 最新评论 -->
           <div class="sidebar-widget widget-latest-posts mb-50 wow fadeInUp animated">
               <div class="widget-header-1 position-relative mb-30">
@@ -110,14 +110,8 @@ export default {
   name: 'RightCard',
   data() {
     return {
-        // siteConfig:{},
-        // articleCount:0,
-        // categoryCount:0,
-        // tagCount:0,
-        // viewCount:0,
         hotArticles:[],
         comments:[],
-        // site:{},
     }
   },
   methods: {

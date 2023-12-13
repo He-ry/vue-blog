@@ -16,7 +16,35 @@
        <div class="row">
       <el-card class="col-lg-8 mb-20">
         <v-md-preview :text="article.articleContent"></v-md-preview>
-                <!--评论开始-->
+        <!--分类、标签、点赞、上一篇、下一篇-->
+        <div class="block-title pt-10 pb-20 pl-10 pr-10" style="display: flex; justify-content: space-between;">
+            <div>
+                <a class="tag"><i class="elegant-icon icon_tags mr-5"></i>标签：</a>
+                <router-link v-for="(item,index) in article.tagVOList" :key="item.id"  :to="`/tag/${item.id}`"><span class="post-cat text-warning">#{{item.tagName}}&nbsp;</span></router-link>
+            </div>
+            <div>
+                <a class="tag"> <i class="elegant-icon icon_grid-3x3 mr-5 mt-1"></i>分类：</a>
+                <router-link :to="`/category/${article.category.id}`"><span class="post-cat text-primary">{{article.category.categoryName}}</span></router-link>
+            </div>
+        </div>
+          <div class="sidebar-widget widget-latest-posts mb-20 wow fadeInUp animated" >
+              <div class="post-block-list post-module-1 " >
+                  <ul class="list-post"  style="display: flex; justify-content: space-between;">
+                 <el-card shadow="never" class=" transition-normal col-lg-4"  > 
+                    <p class="mb-0" @click="toLast">
+                      上一篇:{{article.lastArticle == null ? '没有了' : article.lastArticle.articleTitle}}
+                    </p>
+                 </el-card>
+                   <el-card shadow="never" class=" transition-normal col-lg-4"  > 
+                    <p class="mb-0"  @click="toNext" >
+                      下一篇：{{article.nextArticle == null ? '没有了' : article.nextArticle.articleTitle}}
+                    </p>
+                 </el-card>
+                  </ul>
+              </div>
+          </div>
+        <!--  -->
+        <!--评论开始-->
         <h5 class="block-title pt-10 pb-10" style="color: #6e6e6e">
           &nbsp;&nbsp;<svg
             t="1695477921532"
@@ -150,7 +178,7 @@ import RightCard from '@/views/home/rightcard'
 import ConfettiGenerator from 'canvas-confetti';
 import {getArticleDetail} from '@/api/article'
 export default {
-  name:'article',
+  name:'',
   data() {
     return {
       article:{
@@ -187,6 +215,28 @@ export default {
           this.article = res.data
         }
       })
+    },
+    toNext(){
+      if(this.article.nextArticle == null){
+        this.$message({
+          type:'warning',
+          message:'没有了！'
+        })
+      }
+      else{
+        this.$router.push(`/article/${this.article.nextArticle.id}`)
+      }
+    },
+    toLast(){
+      if(this.article.lastArticle == null){
+        this.$message({
+          type:'warning',
+          message:'没有了！'
+        })
+      }
+      else{
+        this.$router.push(`/article/${this.article.lastArticle.id}`)
+      }
     },
     //处理评论列表
     processRecordList() {
@@ -311,7 +361,7 @@ export default {
       return this.$store.state.site.site.siteConfig || {};
     },
     userAvatar(){
-        return this.$store.state.user.avatar || '';
+        return this.$store.state.user.avatar || this.$store.state.site.site.siteConfig.touristAvatar || '';
     },
     userInfo(){
         return this.$store.state.user.userInfo || '';
@@ -343,7 +393,10 @@ export default {
     height: 48px !important;
   }
  
- 
+ .tag{
+    color: #777777 !important;
+    font-size: 15px;
+ }
 
 /* pre {
     overflow: hidden !important;

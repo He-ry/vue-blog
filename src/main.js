@@ -82,9 +82,9 @@ import Chat from 'vue-beautiful-chat'
 Vue.use(Chat)
 //音乐播放器
 //
-// Vue.config.warnHandler = function (msg, vm, trace) {
-//   console.warn(msg);
-// }
+Vue.config.warnHandler = function (msg, vm, trace) {
+  console.warn(msg);
+}
 Vue.config.productionTip = false;
 
 //表单验证
@@ -135,3 +135,19 @@ new Vue({
   router,
   store
 }).$mount('#app')
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

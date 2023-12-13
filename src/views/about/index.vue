@@ -50,7 +50,6 @@ export default {
   async mounted() {
     //获取数据
     await this.getDateCountData();
-    console.log(this.getData(new Date().getFullYear(), this.articleData));
     //echarts初始化
     this.myChart = this.$echarts.init(this.$refs.charts);
 

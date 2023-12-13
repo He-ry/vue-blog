@@ -63,12 +63,13 @@
                     </div>
                 </div>
             </div>
-            <div class="footer-copy-right pt-30 mt-20 wow fadeInUp animated">
-                <p class="float-md-left font-small text-muted">© 2020, BLOG </p>
-                <p class="float-md-right font-small text-muted">
-                    Copyright &copy; {{site.recordNumber}}
-                </p>
-            </div>
+         <div class="footer-copy-middle pt-30 mt-20 wow fadeInUp animated" style="text-align: center;">
+    <!-- <p class="float-md-left font-small text-muted">© 2020, BLOG </p> -->
+    <a class="float-md-none font-small text-muted" href="https://beian.miit.gov.cn/" target="_blank">
+       备案号： {{site.recordNumber}}
+    </a>
+</div>
+
         </div>
     </footer>
     <!-- End Footer -->
@@ -129,7 +130,6 @@ export default {
     },
     //对话框大小
     setDialogWidth() {
-      console.log(document.body.clientWidth);
       var val = document.body.clientWidth;
       const def = 800; // 默认宽度
       if (val < def) {
@@ -137,7 +137,6 @@ export default {
         console.log('100%')
       } else {
         this.dialogWidth = "30%";
-        console.log('50%')
       }
     },
     subscribe(){
